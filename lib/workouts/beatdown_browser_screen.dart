@@ -1,6 +1,5 @@
 import 'package:dots_indicator/dots_indicator.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:text_autosize/text_autosize.dart';
 
 import '../l10n/l10n.dart';
 import '../model/workout.dart';
@@ -33,11 +32,9 @@ class _BeatdownBrowserState extends State<BeatdownBrowser> {
   }
 
   // Calculate the total number of pages with their content, based on exercises
-  List<({AutoSizeGroup group, List<String> lines})> _calculatePages({
-    required int exercisesPerPage,
-  }) {
+  List<List<String>> _calculatePages({required int exercisesPerPage}) {
     if (exercisesPerPage <= 0) return [];
-    final pages = <({AutoSizeGroup group, List<String> lines})>[];
+    final pages = <List<String>>[];
 
     for (final section in widget.workout.sections) {
       final pageContent = <String>[];
@@ -45,12 +42,12 @@ class _BeatdownBrowserState extends State<BeatdownBrowser> {
       for (final exercise in section.exercises.indexed) {
         pageContent.add(exercise.$2);
         if (((exercise.$1 + 1) % exercisesPerPage) == 0) {
-          pages.add((group: AutoSizeGroup(), lines: List.of(pageContent)));
+          pages.add(List.of(pageContent));
           pageContent.clear();
         }
       }
       if (pageContent.isNotEmpty) {
-        pages.add((group: AutoSizeGroup(), lines: List.of(pageContent)));
+        pages.add(List.of(pageContent));
         pageContent.clear();
       }
     }
@@ -112,6 +109,52 @@ class _BeatdownBrowserState extends State<BeatdownBrowser> {
         .toInt();
   }
 
+  /// Finds the largest whole-point font size from 12 to 60 that fits all
+  /// exercise lines within the page, including their vertical padding.
+  ///
+  /// Measures wrapping with the current text direction, locale, and text
+  /// scaling. Returns 12 when even that size does not fit; the surrounding
+  /// [FittedBox] then scales the entire page down.
+  double _pageFontSize(
+    BuildContext context,
+    BoxConstraints constraints,
+    List<String> lines,
+    TextStyle style,
+    EdgeInsets textPadding,
+  ) {
+    bool fits(int fontSize) {
+      var height = 0.0;
+      for (final line in lines) {
+        final painter = TextPainter(
+          text: TextSpan(
+            text: line,
+            style: DefaultTextStyle.of(context).style
+                .merge(style.copyWith(fontSize: fontSize.toDouble())),
+          ),
+          textDirection: Directionality.of(context),
+          textScaler: MediaQuery.textScalerOf(context),
+          locale: Localizations.maybeLocaleOf(context),
+        )..layout(maxWidth: constraints.maxWidth);
+        height += painter.height + textPadding.vertical;
+        painter.dispose();
+        if (height > constraints.maxHeight) return false;
+      }
+      return true;
+    }
+
+    var lower = 12;
+    var upper = 60;
+    while (lower < upper) {
+      final candidate = (lower + upper + 1) ~/ 2;
+      if (fits(candidate)) {
+        lower = candidate;
+      } else {
+        upper = candidate - 1;
+      }
+    }
+    return lower.toDouble();
+  }
+
   @override
   Widget build(BuildContext context) {
     final SharedAppPrefs prefs = SharedAppPrefs.instance;
@@ -158,7 +201,6 @@ class _BeatdownBrowserState extends State<BeatdownBrowser> {
                                 fontWeight: FontWeight.w800,
                                 letterSpacing: 1.2,
                                 color: Theme.of(context).colorScheme.onPrimary,
-
                                 overflow: .ellipsis,
                               ),
                             ),
@@ -206,49 +248,73 @@ class _BeatdownBrowserState extends State<BeatdownBrowser> {
                         itemCount: pages.length,
                         onPageChanged: (index) => _pageIndex.value = index,
                         itemBuilder: (context, index) {
-                          final autoSizeGroup = pages[index].group;
-                          final pageLines = pages[index].lines;
+                          final pageLines = pages[index];
                           return Column(
                             crossAxisAlignment: .end,
                             children: [
                               Expanded(
-                                child: Center(
-                                  child: Column(
-                                    mainAxisSize: .max,
-                                    mainAxisAlignment: .spaceAround,
-                                    crossAxisAlignment: exercisesPerPage == 1
-                                        ? .center
-                                        : .start,
-                                    children: [
-                                      ...pageLines.map(
-                                        (line) => AutoSizeText(
-                                          group: autoSizeGroup,
-                                          line,
-                                          textAlign: exercisesPerPage == 1
-                                              ? TextAlign.center
-                                              : TextAlign.left,
-                                          overflow: .fade,
-                                          maxLines: 2,
-                                          minFontSize: 12,
-                                          style: TextStyle(
-                                            fontWeight: FontWeight.w900,
-                                            fontSize: 60,
-                                            color:
-                                                Theme.of(context).brightness ==
-                                                    Brightness.dark
-                                                ? Theme.of(context)
-                                                      .colorScheme
-                                                      .onPrimary
-                                                : Theme.of(context)
-                                                      .colorScheme
-                                                      .onSurface,
-                                            letterSpacing: -2,
-                                            height: 1.05,
+                                child: LayoutBuilder(
+                                  builder: (context, constraints) {
+                                    final textStyle = TextStyle(
+                                      fontWeight: FontWeight.w900,
+                                      color:
+                                          Theme.of(context).brightness ==
+                                              Brightness.dark
+                                          ? Theme.of(context)
+                                                .colorScheme
+                                                .onPrimary
+                                          : Theme.of(context)
+                                                .colorScheme
+                                                .onSurface,
+                                      letterSpacing: -2,
+                                      height: 1.05,
+                                    );
+                                    const textPadding = EdgeInsets.symmetric(
+                                      vertical: 8,
+                                    );
+                                    final fontSize = _pageFontSize(
+                                      context,
+                                      constraints,
+                                      pageLines,
+                                      textStyle,
+                                      textPadding,
+                                    );
+                                    return FittedBox(
+                                      fit: BoxFit.scaleDown,
+                                      child: SizedBox(
+                                        width: constraints.maxWidth,
+                                        child: ConstrainedBox(
+                                          constraints: BoxConstraints(
+                                            minHeight: constraints.maxHeight,
+                                          ),
+                                          child: Column(
+                                            mainAxisSize: .min,
+                                            mainAxisAlignment: .spaceAround,
+                                            crossAxisAlignment:
+                                                exercisesPerPage == 1
+                                                ? .center
+                                                : .start,
+                                            children: [
+                                              for (final line in pageLines)
+                                                Padding(
+                                                  padding: textPadding,
+                                                  child: Text(
+                                                    line,
+                                                    textAlign:
+                                                        exercisesPerPage == 1
+                                                        ? TextAlign.center
+                                                        : TextAlign.left,
+                                                    style: textStyle.copyWith(
+                                                      fontSize: fontSize,
+                                                    ),
+                                                  ),
+                                                ),
+                                            ],
                                           ),
                                         ),
                                       ),
-                                    ],
-                                  ),
+                                    );
+                                  },
                                 ),
                               ),
                               SizedBox(
@@ -284,7 +350,7 @@ class _BeatdownBrowserState extends State<BeatdownBrowser> {
                                               const SizedBox(width: 8),
                                               Flexible(
                                                 child: Text(
-                                                  '${pages[index + 1].lines.first} →',
+                                                  '${pages[index + 1].first} →',
                                                   style: const TextStyle(
                                                     fontSize: 17,
                                                     fontWeight: FontWeight.w800,
