@@ -106,7 +106,9 @@ void main() {
         }
       });
       final brightness = ValueNotifier(Brightness.dark);
+      final primary = ValueNotifier(const Color(0xffd45b3b));
       addTearDown(brightness.dispose);
+      addTearDown(primary.dispose);
 
       await tester.pumpWidget(
         legacy.MaterialApp(
@@ -121,15 +123,26 @@ void main() {
           ],
           builder: (_, child) => ValueListenableBuilder<Brightness>(
             valueListenable: brightness,
-            builder: (_, value, _) => material.Theme(
-              data: material.ThemeData(
-                brightness: value,
-                platform: platform,
-                appBarTheme: const material.AppBarTheme(
-                  backgroundColor: Color(0x00000000),
+            builder: (_, value, _) => ValueListenableBuilder<Color>(
+              valueListenable: primary,
+              builder: (_, color, _) => material.Theme(
+                data: material.ThemeData(
+                  brightness: value,
+                  platform: platform,
+                  colorScheme:
+                      material.ColorScheme.fromSeed(
+                        seedColor: color,
+                        brightness: value,
+                      ).copyWith(
+                        primary: color,
+                        onPrimary: const Color(0xffffffff),
+                      ),
+                  appBarTheme: const material.AppBarTheme(
+                    backgroundColor: Color(0x00000000),
+                  ),
                 ),
+                child: child!,
               ),
-              child: child!,
             ),
           ),
           home: const NearMeTab(),
@@ -139,8 +152,17 @@ void main() {
       expect(webView.controller.url, Uri.parse('https://f3near.me'));
       expect(webView.controller.backgroundColor, const Color(0xff000000));
       expect(webView.controller.scripts.last, contains('if (!true)'));
+      expect(
+        webView.controller.scripts.last,
+        contains('var primary = [212, 91, 59]'),
+      );
 
+      final scriptsBeforeLoad = webView.controller.scripts.length;
       webView.delegate.onPageFinished('https://f3near.me');
+      expect(
+        webView.controller.scripts[scriptsBeforeLoad],
+        contains('var primary = [212, 91, 59]'),
+      );
       expect(
         webView.controller.scripts.last.contains('--ion-safe-area-top'),
         platform == TargetPlatform.android,
@@ -154,6 +176,23 @@ void main() {
       await tester.pumpAndSettle();
       expect(webView.controller.backgroundColor, const Color(0xffffffff));
       expect(webView.controller.scripts.last, contains('if (!false)'));
+
+      final scriptCount = webView.controller.scripts.length;
+      primary.value = const Color(0xffc25135);
+      await tester.pumpAndSettle();
+      expect(webView.controller.scripts.length, scriptCount + 1);
+      expect(
+        webView.controller.scripts.last,
+        contains('var primary = [194, 81, 53]'),
+      );
+      expect(webView.controller.scripts.last, contains('if (!false)'));
+
+      final scriptsBeforeReload = webView.controller.scripts.length;
+      webView.delegate.onPageFinished('https://f3near.me/nearby');
+      expect(
+        webView.controller.scripts[scriptsBeforeReload],
+        contains('var primary = [194, 81, 53]'),
+      );
     });
   }
 }

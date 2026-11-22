@@ -20,6 +20,8 @@ class NearMeTab extends StatefulWidget {
 class _NearMeTabState extends State<NearMeTab> {
   bool _isDark = false;
   bool _invert = false;
+  Color? _primaryColor;
+  Color? _onPrimaryColor;
 
   late final WebViewController controller = WebViewController()
     ..setJavaScriptMode(.unrestricted)
@@ -75,21 +77,60 @@ class _NearMeTabState extends State<NearMeTab> {
   // When the in-app theme differs from the OS theme, invert the page and then
   // re-invert media so photos and map tiles keep their original colors.
   void _applyTheme() {
+    final primary = _primaryColor;
+    final onPrimary = _onPrimaryColor;
+    if (primary == null || onPrimary == null) return;
+
+    String rgb(Color color) =>
+        '${(color.r * 255).round()}, ${(color.g * 255).round()}, '
+        '${(color.b * 255).round()}';
+
     controller.runJavaScript('''
 (function() {
+  if (!document.head || !document.body) return;
   var id = '__qmInvert';
   var style = document.getElementById(id);
   if (!$_invert) {
     if (style) style.remove();
-    return;
+  } else if (!style) {
+    style = document.createElement('style');
+    style.id = id;
+    style.textContent =
+      'html { filter: invert(1) hue-rotate(180deg); }' +
+      'img, video, canvas, iframe { filter: invert(1) hue-rotate(180deg); }';
+    document.head.appendChild(style);
   }
-  if (style) return;
-  style = document.createElement('style');
-  style.id = id;
-  style.textContent =
-    'html { filter: invert(1) hue-rotate(180deg); }' +
-    'img, video, canvas, iframe { filter: invert(1) hue-rotate(180deg); }';
-  document.head.appendChild(style);
+  if (location.hostname !== 'f3near.me') return;
+
+  // Pre-compensate for the page-wide filter so the displayed colors match
+  // the app theme even when the OS and app brightness differ.
+  function pageColor(color) {
+    if (!$_invert) return color;
+    var luminance = 0.213 * color[0] + 0.715 * color[1] + 0.072 * color[2];
+    return color.map(function(channel) {
+      return Math.max(0, Math.min(255, Math.round(255 - 2 * luminance + channel)));
+    });
+  }
+  function setColor(name, color) {
+    color = pageColor(color);
+    document.body.style.setProperty(name, 'rgb(' + color.join(',') + ')');
+    document.body.style.setProperty(name + '-rgb', color.join(','));
+  }
+  var primary = [${rgb(primary)}];
+  setColor('--ion-color-primary', primary);
+  setColor('--ion-color-primary-contrast', [${rgb(onPrimary)}]);
+  setColor('--ion-color-primary-shade', primary.map(function(c) { return Math.round(c * 0.88); }));
+  setColor('--ion-color-primary-tint', primary.map(function(c) { return Math.round(c * 0.9 + 25.5); }));
+
+  var colors = document.getElementById('__qmColors');
+  if (!colors) {
+    colors = document.createElement('style');
+    colors.id = '__qmColors';
+    colors.textContent = 'ion-tab-button.tab-selected {' +
+      '--color-selected: var(--ion-color-primary-contrast) !important;' +
+      'color: var(--ion-color-primary-contrast) !important; }';
+    document.head.appendChild(colors);
+  }
 })();
 ''');
   }
@@ -97,14 +138,20 @@ class _NearMeTabState extends State<NearMeTab> {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final primary = Theme.of(context).colorScheme.primary;
+    final onPrimary = Theme.of(context).colorScheme.onPrimary;
     final invert =
         isDark != (MediaQuery.platformBrightnessOf(context) == .dark);
     if (isDark != _isDark) {
       _isDark = isDark;
       controller.setBackgroundColor(isDark ? Colors.black : Colors.white);
     }
-    if (invert != _invert) {
+    if (invert != _invert ||
+        primary != _primaryColor ||
+        onPrimary != _onPrimaryColor) {
       _invert = invert;
+      _primaryColor = primary;
+      _onPrimaryColor = onPrimary;
       _applyTheme();
     }
     return _buildScaffold(context);
