@@ -432,6 +432,7 @@ final class _OverflowMenu extends StatelessWidget {
   Widget build(BuildContext context) {
     return Builder(
       builder: (menuContext) => AdaptiveMenu(
+        glassTrigger: false,
         icon: Icon(
           AdaptiveIcons.more,
           color: Theme.of(context).colorScheme.onSurface,
