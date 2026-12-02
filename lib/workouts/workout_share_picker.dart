@@ -1,7 +1,7 @@
+import 'package:adaptive_ui/adaptive_ui.dart';
 import 'package:flutter/widgets.dart';
 
 import '../l10n/l10n.dart';
-import '../ui/adaptive_icons.dart';
 import '../ui/option_picker.dart';
 
 enum WorkoutShareType { plainText, beatdownFile }

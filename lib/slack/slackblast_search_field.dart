@@ -1,6 +1,5 @@
+import 'package:adaptive_ui/adaptive_ui.dart';
 import 'package:flutter/widgets.dart';
-
-import '../ui/adaptive_text_field.dart';
 
 /// A plain clearable search text field, styled to match
 /// [WorkoutAutocompleteTextField] but without autocomplete behavior.

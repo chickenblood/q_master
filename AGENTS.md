@@ -16,9 +16,11 @@ F3 beatdowns happen at 5:30am in the dark, cold, and rain. Design for:
 
 ## Platform-Adaptive UI
 
-Use the project-owned `Adaptive*` widgets and helpers in [ui/](lib/ui/)
-for platform-adaptive controls and navigation. When a new wrapper is needed,
-use `material_ui` and `cupertino_ui` and preserve the existing platform behavior.
+Use the project-owned `Adaptive*` widgets and helpers in
+[adaptive_ui](packages/adaptive_ui/) for platform-adaptive controls. App-specific
+adaptive routes and sheets remain in [ui/](lib/ui/). When a new wrapper is
+needed, use `material_ui` and `cupertino_ui` and preserve the existing platform
+behavior.
 
 [AdaptiveApp](lib/theme/adaptive_app.dart) supplies both legacy Flutter and
 split-package themes while legacy widgets and Liquid Glass remain. Keep both
@@ -33,8 +35,8 @@ theme definitions in sync and ensure root-pushed routes inherit them.
 
 | Pattern | Usage |
 |---------|-------|
-| `AdaptiveIcons` | Platform icons ([adaptive_icons.dart](lib/ui/adaptive_icons.dart)) |
-| `AdaptiveMenu` | iOS `PullDownButton` / Material `MenuAnchor` ([adaptive_menu.dart](lib/ui/adaptive_menu.dart)) |
+| `AdaptiveIcons` | Platform icons ([adaptive_icons.dart](packages/adaptive_ui/lib/src/adaptive_icons.dart)) |
+| `AdaptiveMenu` | iOS `PullDownButton` / Material `MenuAnchor` ([adaptive_menu.dart](packages/adaptive_ui/lib/src/adaptive_menu.dart)) |
 | `adaptiveAlertAction()` | Alert buttons ([adaptive_alert.dart](lib/ui/adaptive_alert.dart)) |
 | `L10n.of(context)!.key` | Localization from [app_en.arb](lib/l10n/app_en.arb) |
 
@@ -47,6 +49,7 @@ theme definitions in sync and ensure root-pushed routes inherit them.
 - [ ] `dart run build_runner build --delete-conflicting-outputs` — if freezed models changed
 - [ ] `flutter analyze` — no warnings or errors *(always)*
 - [ ] `flutter test` — all tests pass *(always)*
+- [ ] `cd packages/adaptive_ui && flutter analyze && flutter test` — when changing the adaptive UI package
 - [ ] `cd ios && pod install` — if plugins changed (iOS only)
 - [ ] `flutter run` — verify on target device/simulator
 

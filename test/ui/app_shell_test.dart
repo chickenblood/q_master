@@ -1,3 +1,4 @@
+import 'package:adaptive_ui/adaptive_ui.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -6,7 +7,6 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart' as material;
 import 'package:q_master/theme/adaptive_app.dart';
 import 'package:q_master/theme/material_theme.dart' as gloom;
-import 'package:q_master/ui/adaptive_tab_bar.dart';
 import 'package:q_master/ui/app_shell.dart';
 
 void main() {

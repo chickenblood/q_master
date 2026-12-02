@@ -1,11 +1,11 @@
 import 'dart:math';
 
+import 'package:adaptive_ui/adaptive_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../services/exicon_fetcher.dart';
-import '../ui/adaptive_text_field.dart';
 import '../utils/text_editing_value_utils.dart';
 import 'exicon_catalog.dart';
 

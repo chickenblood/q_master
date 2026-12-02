@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:adaptive_ui/adaptive_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:q_master/ui/media_query.dart';
 import 'package:text_autosize/text_autosize.dart';
@@ -7,10 +8,6 @@ import 'package:text_autosize/text_autosize.dart';
 import '../l10n/l10n.dart';
 import '../model/deck_of_pain.dart';
 import '../model/pain_card.dart';
-import '../ui/adaptive_app_bar.dart';
-import '../ui/adaptive_icons.dart';
-import '../ui/adaptive_scaffold.dart';
-import '../ui/adaptive_text.dart';
 
 const _defaultDeckOfPainHeroTag = 'deck_of_pain_game';
 

@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import './adaptive_accessory_action_item.dart';
 import './adaptive_app_bar.dart';
-import 'src/adaptive_platform_widget.dart';
+import 'adaptive_platform_widget.dart';
 
 /// Returns the padding that should be applied to bodies in an adaptive
 /// scaffold.
@@ -64,6 +64,7 @@ final class AdaptiveScaffold extends StatelessWidget {
       cupertino: (_) => GlassScaffold(
         backgroundColor: backgroundColor,
         appBar: appBar,
+        appBarHeight: kToolbarHeight,
         body: body,
         bottomBar: bottomBar,
         resizeToAvoidBottomInset: resizeToAvoidBottomInset,

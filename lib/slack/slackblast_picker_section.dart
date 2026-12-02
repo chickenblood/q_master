@@ -1,9 +1,7 @@
+import 'package:adaptive_ui/adaptive_ui.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/l10n.dart';
-import '../ui/adaptive_icons.dart';
-import '../ui/adaptive_list_tile.dart';
-import '../ui/adaptive_text.dart';
 
 /// A titled, drill-down list section used by the Slackblast picker sheet:
 /// shows a loading spinner, an error state with retry, an empty state, or a

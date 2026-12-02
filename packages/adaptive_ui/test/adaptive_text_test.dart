@@ -1,11 +1,10 @@
+import 'package:adaptive_ui/adaptive_ui.dart';
 import 'package:flutter/foundation.dart';
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart' as legacy;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart' as material;
-import 'package:q_master/ui/adaptive_platform.dart';
-import 'package:q_master/ui/adaptive_text.dart';
 
 void main() {
   for (final (platform, material3, expected) in [

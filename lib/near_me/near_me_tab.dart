@@ -1,3 +1,4 @@
+import 'package:adaptive_ui/adaptive_ui.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -6,9 +7,6 @@ import 'package:webview_flutter_android/webview_flutter_android.dart';
 
 import '../l10n/l10n.dart';
 import '../settings/settings_sheet.dart';
-import '../ui/adaptive_app_bar.dart';
-import '../ui/adaptive_icons.dart';
-import '../ui/adaptive_scaffold.dart';
 
 class NearMeTab extends StatefulWidget {
   const NearMeTab({super.key});

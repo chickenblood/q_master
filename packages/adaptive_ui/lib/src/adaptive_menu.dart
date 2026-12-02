@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'adaptive_buttons.dart';
 import 'adaptive_text.dart';
-import 'src/adaptive_platform_widget.dart';
+import 'adaptive_platform_widget.dart';
 
 /// A class representing a menu item with an icon, an optional label, and a
 /// callback.

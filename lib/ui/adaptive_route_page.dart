@@ -1,8 +1,7 @@
+import 'package:adaptive_ui/adaptive_ui.dart';
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoPage;
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-
-import 'adaptive_platform.dart';
 
 /// Builds a go_router page with the app's platform-appropriate transition.
 ///

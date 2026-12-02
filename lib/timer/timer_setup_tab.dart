@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:adaptive_ui/adaptive_ui.dart';
 import 'package:cupertino_ui/cupertino_ui.dart'
     show
         CupertinoPicker,
@@ -15,9 +16,7 @@ import 'package:q_master/utils/shared_app_prefs.dart';
 import '../l10n/l10n.dart';
 import '../theme/theme.dart';
 import '../ui/action_button.dart';
-import '../ui/adaptive_platform.dart';
 import '../ui/adaptive_route_page.dart';
-import '../ui/adaptive_widgets.dart';
 import '../ui/media_query.dart';
 import '../utils/datetime_utils.dart';
 import 'timer_screen.dart';

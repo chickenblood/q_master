@@ -1,3 +1,4 @@
+import 'package:adaptive_ui/adaptive_ui.dart';
 import 'package:cupertino_ui/cupertino_ui.dart' as cupertino;
 import 'package:flutter/foundation.dart';
 // ignore: deprecated_member_use
@@ -11,8 +12,6 @@ import 'package:q_master/l10n/l10n.dart';
 import 'package:q_master/theme/theme.dart' as gloom;
 import 'package:q_master/theme/transition_theme.dart';
 import 'package:q_master/ui/action_button.dart';
-import 'package:q_master/ui/adaptive_buttons.dart';
-import 'package:q_master/ui/adaptive_menu.dart';
 
 void main() {
   for (final platform in [TargetPlatform.android, TargetPlatform.iOS]) {

@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:adaptive_ui/adaptive_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
@@ -13,8 +14,8 @@ import '../model/workout.dart';
 import '../model/workout_list_controller.dart';
 import '../settings/settings_sheet.dart';
 import '../slack/slackblast_picker_sheet.dart';
+import '../ui/adaptive_modal_sheet.dart';
 import '../ui/adaptive_route_page.dart';
-import '../ui/adaptive_widgets.dart';
 import '../ui/dismissible_row.dart';
 import '../ui/menu_icons.dart';
 import '../utils/datetime_utils.dart';

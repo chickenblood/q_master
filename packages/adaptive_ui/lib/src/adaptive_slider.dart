@@ -2,7 +2,7 @@ import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoColors;
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'src/adaptive_platform_widget.dart';
+import 'adaptive_platform_widget.dart';
 
 final class AdaptiveSlider extends StatelessWidget {
   final double value;

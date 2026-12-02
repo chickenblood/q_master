@@ -2,7 +2,7 @@ import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:material_ui/material_ui.dart';
 
 import './adaptive_accessory_action_item.dart';
-import 'src/adaptive_platform_widget.dart';
+import 'adaptive_platform_widget.dart';
 
 /// A class representing an item in the adaptive tab bar.
 ///

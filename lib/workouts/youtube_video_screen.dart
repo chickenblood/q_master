@@ -1,10 +1,7 @@
+import 'package:adaptive_ui/adaptive_ui.dart';
 import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart' show Colors;
 import 'package:youtube_player_iframe/youtube_player_iframe.dart';
-
-import '../ui/adaptive_app_bar.dart';
-import '../ui/adaptive_icons.dart';
-import '../ui/adaptive_scaffold.dart';
 
 class YoutubeVideoScreen extends StatefulWidget {
   final String videoId;

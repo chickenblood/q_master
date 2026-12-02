@@ -1,3 +1,4 @@
+import 'package:adaptive_ui/adaptive_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -7,7 +8,6 @@ import '../model/workout.dart';
 import '../model/workout_list_controller.dart';
 import '../theme/theme.dart';
 import '../ui/action_button.dart';
-import '../ui/adaptive_widgets.dart';
 import '../ui/dismissible_row.dart';
 import 'exercise_picker_sheet.dart';
 

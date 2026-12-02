@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:adaptive_ui/adaptive_ui.dart';
 import 'package:flutter/foundation.dart' show listEquals;
 import 'package:just_audio/just_audio.dart';
 import 'package:logger/logger.dart';
@@ -11,10 +12,6 @@ import 'package:speech_to_text/speech_to_text.dart';
 
 import '../l10n/l10n.dart';
 import '../ui/action_button.dart';
-import '../ui/adaptive_app_bar.dart';
-import '../ui/adaptive_icons.dart';
-import '../ui/adaptive_scaffold.dart';
-import '../ui/adaptive_text.dart';
 import '../utils/audio_session_coordinator.dart';
 
 const _waveformBarCount = 14;

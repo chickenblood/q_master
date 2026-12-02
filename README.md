@@ -117,8 +117,9 @@ components:
   preferences, Firebase, audio, and the Riverpod scope.
   [`app_router.dart`](lib/app_router.dart) defines independent navigation
   stacks for the four tabs, hosted by [`AppShell`](lib/ui/app_shell.dart).
-  Feature tabs and screens render the UI; shared platform-adaptive controls
-  live in [`lib/ui/`](lib/ui/).
+  Feature tabs and screens render the UI; reusable platform-adaptive controls
+  live in [`packages/adaptive_ui/`](packages/adaptive_ui/), with app-specific
+  UI in [`lib/ui/`](lib/ui/).
 - **Models and state:** [`Workout` and `WorkoutSection`](lib/model/workout.dart)
   represent a beatdown. [`WorkoutListController`](lib/model/workout_list_controller.dart)
   is a Riverpod notifier that manages the list, disk persistence, and watch
@@ -169,7 +170,8 @@ cached Exicon can be used without a network connection.
 | [`lib/model/`](lib/model/) | Workout, game, Exicon, and F3 Nation objects; workout state |
 | [`lib/services/`](lib/services/) | Exicon fetching and F3 Nation network client |
 | [`lib/ai_clients/`](lib/ai_clients/) | Firebase AI workout generation client |
-| [`lib/ui/`](lib/ui/) | Shared adaptive navigation, menus, sheets, controls, and app shell |
+| [`packages/adaptive_ui/`](packages/adaptive_ui/) | Reusable platform-adaptive controls |
+| [`lib/ui/`](lib/ui/) | App shell, app-specific UI, and adaptive routes and sheets |
 | [`lib/utils/`](lib/utils/) | Preferences, audio session coordination, formatting, and other shared helpers |
 | [`lib/l10n/`](lib/l10n/) | Localization source and generated localization code |
 | [`lib/theme/`](lib/theme/), [`assets/`](assets/), [`shaders/`](shaders/) | Themes, fonts, images, sounds, and game shader |
@@ -182,7 +184,7 @@ cached Exicon can be used without a network connection.
 For example, the Beatdowns feature connects `WorkoutsTab` and its editor to
 `WorkoutListController` and `Workout`; the exercise picker additionally uses
 `ExiconFetcher`, `ExiconEntry`, and the workout catalog. `AdaptiveMenuItem`
-remains with `AdaptiveMenu` in [`adaptive_menu.dart`](lib/ui/adaptive_menu.dart)
+remains with `AdaptiveMenu` in [`adaptive_menu.dart`](packages/adaptive_ui/lib/src/adaptive_menu.dart)
 and is also reused by adaptive accessory actions.
 
 ### Further organization considerations
@@ -205,6 +207,7 @@ flutter pub get
 dart run build_runner build
 flutter analyze
 flutter test
+(cd packages/adaptive_ui && flutter pub get && flutter analyze && flutter test)
 ```
 
 Generated Freezed, Riverpod, JSON, and localization files are not tracked;

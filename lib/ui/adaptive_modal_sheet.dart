@@ -1,8 +1,8 @@
+import 'package:adaptive_ui/adaptive_ui.dart';
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoPageRoute;
 import 'package:material_ui/material_ui.dart';
 
 import '../ui/media_query.dart';
-import 'adaptive_platform.dart';
 
 /// Presents a modal sheet on phone.
 ///

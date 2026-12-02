@@ -1,9 +1,10 @@
+import 'package:adaptive_ui/adaptive_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
 import '../l10n/l10n.dart';
-import '../ui/adaptive_widgets.dart';
+import '../ui/adaptive_modal_sheet.dart';
 import '../ui/cupertino_sheet_fork.dart';
 import '../utils/shared_app_prefs.dart';
 

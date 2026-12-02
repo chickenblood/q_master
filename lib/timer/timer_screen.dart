@@ -1,15 +1,10 @@
+import 'package:adaptive_ui/adaptive_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:text_autosize/text_autosize.dart';
 
 import '../l10n/l10n.dart';
 import '../theme/theme.dart';
-import '../ui/adaptive_accessory_action_item.dart';
-import '../ui/adaptive_app_bar.dart';
-import '../ui/adaptive_buttons.dart';
-import '../ui/adaptive_icons.dart';
-import '../ui/adaptive_scaffold.dart';
-import '../ui/adaptive_text.dart';
 import '../ui/media_query.dart';
 import '../utils/datetime_utils.dart';
 import 'workout_timer_controller.dart';

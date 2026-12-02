@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:adaptive_ui/adaptive_ui.dart';
 import 'package:flutter/gestures.dart';
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
@@ -10,8 +11,7 @@ import 'package:material_ui/material_ui.dart' as modern;
 import 'package:q_master/l10n/l10n.dart';
 import 'package:q_master/model/workout.dart';
 import 'package:q_master/model/workout_list_controller.dart';
-import 'package:q_master/ui/adaptive_nav_text_field.dart';
-import 'package:q_master/ui/adaptive_text_field.dart';
+
 import 'package:q_master/workouts/create_workout_sheet.dart';
 
 const _localizationsDelegates = [

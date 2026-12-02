@@ -32,6 +32,7 @@ migrate_working_dir/
 .pub/
 /build/
 /coverage/
+/packages/adaptive_ui/pubspec.lock
 
 # Symbolication related
 app.*.symbols

@@ -1,16 +1,15 @@
+import 'package:adaptive_ui/adaptive_ui.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:q_master/ui/adaptive_scaffold.dart';
 import 'package:text_autosize/text_autosize.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../l10n/l10n.dart';
 import '../services/exicon_fetcher.dart';
 import '../ui/adaptive_draggable_sheet.dart';
-import '../ui/adaptive_icons.dart';
 import '../ui/adaptive_route_page.dart';
 import '../ui/simple_alert.dart';
 import '../utils/shared_app_prefs.dart';

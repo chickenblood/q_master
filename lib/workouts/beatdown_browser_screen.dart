@@ -1,11 +1,9 @@
+import 'package:adaptive_ui/adaptive_ui.dart';
 import 'package:dots_indicator/dots_indicator.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/l10n.dart';
 import '../model/workout.dart';
-import '../ui/adaptive_buttons.dart';
-import '../ui/adaptive_icons.dart';
-import '../ui/adaptive_scaffold.dart';
 import '../utils/shared_app_prefs.dart';
 
 // Use theme colorScheme.primary for accent color

@@ -1,11 +1,11 @@
 import 'dart:async';
 
+import 'package:adaptive_ui/adaptive_ui.dart';
 import 'package:flutter_widget_from_html_core/flutter_widget_from_html_core.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../l10n/l10n.dart';
-import '../ui/adaptive_widgets.dart';
 
 /// A simple alert with a message and an OK button.
 /// Supports basic HTML markup in the message for formatting and links.

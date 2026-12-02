@@ -1,3 +1,4 @@
+import 'package:adaptive_ui/adaptive_ui.dart';
 import 'package:cupertino_ui/cupertino_ui.dart' as cupertino;
 import 'package:flutter/foundation.dart';
 // ignore: deprecated_member_use
@@ -9,11 +10,7 @@ import 'package:material_ui/material_ui.dart' as material;
 import 'package:q_master/l10n/l10n.dart';
 import 'package:q_master/theme/theme.dart' as gloom;
 import 'package:q_master/theme/transition_theme.dart';
-import 'package:q_master/ui/adaptive_button_bar.dart';
-import 'package:q_master/ui/adaptive_nav_text_field.dart';
-import 'package:q_master/ui/adaptive_segmented_control.dart';
-import 'package:q_master/ui/adaptive_slider.dart';
-import 'package:q_master/ui/adaptive_switch.dart';
+
 import 'package:q_master/ui/dismissible_row.dart';
 import 'package:q_master/ui/expandable_fab.dart' as fab;
 

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:adaptive_ui/adaptive_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
@@ -10,7 +11,7 @@ import '../model/f3_nation.dart';
 import '../model/formatted_workout.dart';
 import '../model/workout.dart';
 import '../services/f3_nation_client.dart';
-import '../ui/adaptive_widgets.dart';
+import '../ui/adaptive_modal_sheet.dart';
 import '../ui/cupertino_sheet_fork.dart';
 import '../ui/simple_alert.dart';
 import '../utils/shared_app_prefs.dart';

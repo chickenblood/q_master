@@ -1,3 +1,4 @@
+import 'package:adaptive_ui/adaptive_ui.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -7,10 +8,6 @@ import 'package:liquid_glass_widgets/liquid_glass_widgets.dart' as glass;
 import 'package:material_ui/material_ui.dart' as material;
 import 'package:q_master/theme/adaptive_app.dart';
 import 'package:q_master/theme/material_theme.dart' as gloom;
-import 'package:q_master/ui/adaptive_accessory_action_item.dart';
-import 'package:q_master/ui/adaptive_app_bar.dart';
-import 'package:q_master/ui/adaptive_scaffold.dart';
-import 'package:q_master/ui/adaptive_tab_bar.dart';
 
 void main() {
   for (final platform in [TargetPlatform.android, TargetPlatform.iOS]) {

@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:adaptive_ui/adaptive_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -9,7 +10,6 @@ import 'package:wakelock_plus/wakelock_plus.dart';
 import '../l10n/l10n.dart';
 import '../settings/settings_sheet.dart';
 import '../ui/adaptive_route_page.dart';
-import '../ui/adaptive_widgets.dart';
 import '../ui/media_query.dart';
 import 'deck_of_pain_game_view.dart';
 import 'dod_game_view.dart';

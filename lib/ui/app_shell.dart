@@ -1,10 +1,10 @@
+import 'package:adaptive_ui/adaptive_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/l10n.dart';
 import '../workouts/workouts_tab.dart';
-import 'adaptive_widgets.dart';
 import 'media_query.dart';
 
 enum _AppTab { workouts, games, timer, location }
