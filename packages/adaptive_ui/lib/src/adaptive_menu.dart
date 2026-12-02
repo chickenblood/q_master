@@ -29,28 +29,42 @@ final class AdaptiveMenu extends StatelessWidget {
   final Icon icon;
   final List<AdaptiveMenuItem> menuChildren;
 
+  /// Whether the iOS trigger is drawn as a glass button. When false, only the
+  /// bare icon is shown and the glass menu still morphs out of it.
+  final bool glassTrigger;
+
   const AdaptiveMenu({
     super.key,
     required this.icon,
     required this.menuChildren,
+    this.glassTrigger = true,
   });
+
+  List<GlassMenuItem> get _glassItems => [
+    ...menuChildren.map(
+      (item) => GlassMenuItem(
+        title: item.title,
+        icon: item.icon,
+        isDestructive: item.isDestructive,
+        onTap: item.onPressed,
+      ),
+    ),
+  ];
 
   @override
   Widget build(BuildContext context) => AdaptivePlatformWidget(
-    cupertino: (context) => GlassPullDownButton(
-      menuWidth: 280,
-      icon: icon,
-      items: [
-        ...menuChildren.map(
-          (item) => GlassMenuItem(
-            title: item.title,
-            icon: item.icon,
-            isDestructive: item.isDestructive,
-            onTap: item.onPressed,
+    cupertino: (context) => glassTrigger
+        ? GlassPullDownButton(menuWidth: 280, icon: icon, items: _glassItems)
+        : GlassMenu(
+            menuWidth: 280,
+            autoAdjustToScreen: true,
+            menuPadding: const EdgeInsets.symmetric(horizontal: 12),
+            triggerBuilder: (context, toggleMenu) => AdaptiveIconButton(
+              icon: icon,
+              onPressed: toggleMenu,
+            ),
+            items: _glassItems,
           ),
-        ),
-      ],
-    ),
     material: (context) => MenuAnchor(
       consumeOutsideTap: true,
       builder: (context, controller, child) => AdaptiveIconButton(
