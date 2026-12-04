@@ -2,7 +2,7 @@ name: adaptive_ux
 description: >-
   Flutter controls and navigation that adapt to Material on Android and
   Cupertino and Liquid Glass on iOS.
-version: 0.1.0
+version: 0.1.1
 repository: https://github.com/chickenblood/q_master
 issue_tracker: https://github.com/chickenblood/q_master/issues
 

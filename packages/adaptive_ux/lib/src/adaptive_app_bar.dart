@@ -13,9 +13,18 @@ final class AdaptiveAppBarItem {
   final Object? id;
   final VoidCallback? onPressed;
   const AdaptiveAppBarItem({
+    /// Optional label associated with this item; the current app bars display
+    /// its icon only.
     this.label,
+
+    /// The icon displayed for this item.
     required this.icon,
+
+    /// Optional identifier associated with this item; current app bars do not
+    /// use it.
     this.id,
+
+    /// Called when the item is selected. A null callback disables it.
     required this.onPressed,
   });
 }
@@ -38,12 +47,26 @@ final class AdaptiveAppBar extends StatelessWidget
 
   const AdaptiveAppBar({
     super.key,
+
+    /// The widget displayed as the app bar title.
     this.title,
+
+    /// Items displayed before the title. Only their icons are rendered.
     this.leading = const [],
+
+    /// Items displayed after the title. Only their icons are rendered.
     this.actions = const [],
+
+    /// The app bar's background color.
     this.backgroundColor,
+
+    /// Whether to center the title. On iOS, the default is centered.
     this.centerTitle,
+
+    /// The app bar's toolbar height.
     this.toolbarHeight,
+
+    /// A widget displayed below the toolbar, such as a tab bar.
     this.bottom,
   });
 

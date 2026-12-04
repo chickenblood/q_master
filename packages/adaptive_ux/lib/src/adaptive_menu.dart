@@ -17,9 +17,18 @@ final class AdaptiveMenuItem {
   final void Function() onPressed;
 
   const AdaptiveMenuItem({
+    /// The icon displayed beside the menu title.
     required this.icon,
+
+    /// The text displayed for this menu option.
     required this.title,
+
+    /// Whether this option represents a destructive action. The iOS menu
+    /// styles it as destructive; the Material menu currently uses standard
+    /// styling.
     this.isDestructive = false,
+
+    /// Called when this option is selected.
     required this.onPressed,
   });
 }
@@ -35,8 +44,15 @@ final class AdaptiveMenu extends StatelessWidget {
 
   const AdaptiveMenu({
     super.key,
+
+    /// The icon used to open the menu.
     required this.icon,
+
+    /// The options displayed in the menu.
     required this.menuChildren,
+
+    /// Whether the iOS trigger has a glass button appearance. This has no
+    /// effect on Material.
     this.glassTrigger = true,
   });
 

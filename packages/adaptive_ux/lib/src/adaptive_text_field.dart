@@ -13,20 +13,53 @@ import 'adaptive_platform.dart';
 class AdaptiveTextField extends StatelessWidget {
   const AdaptiveTextField({
     super.key,
+
+    /// Controls the text being edited.
     required this.controller,
+
+    /// The node used to manage keyboard focus.
     this.focusNode,
+
+    /// Hint text displayed when the field is empty.
     this.hintText,
+
+    /// Whether to focus this field automatically.
     this.autofocus = false,
+
+    /// Whether to apply the platform's autocorrection.
     this.autocorrect = true,
+
+    /// How entered text is capitalized.
     this.textCapitalization = TextCapitalization.none,
+
+    /// The minimum number of lines to occupy.
     this.minLines,
+
+    /// The maximum number of lines to display.
     this.maxLines = 1,
+
+    /// Whether the field expands to fill its parent.
     this.expands = false,
+
+    /// Called when the field is tapped.
     this.onTap,
+
+    /// Called when the field's value changes. On iOS, clearing the native
+    /// editing control is reported through this callback.
     this.onChanged,
+
+    /// Called when the user submits the field.
     this.onSubmitted,
+
+    /// Called when editing is completed.
     this.onEditingComplete,
+
+    /// Clears the Material field. On iOS, the native clear control instead
+    /// reports the change through [onChanged].
     this.onMaterialClear,
+
+    /// Whether to show a clear button in the Material field when clearing is
+    /// enabled. iOS uses its native editing-time clear button.
     this.showClearButton = false,
   });
 

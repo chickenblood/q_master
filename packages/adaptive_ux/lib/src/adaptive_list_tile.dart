@@ -11,9 +11,17 @@ import 'adaptive_platform.dart';
 class AdaptiveListTile extends StatelessWidget {
   const AdaptiveListTile({
     super.key,
+
+    /// The primary content of the row.
     required this.title,
+
+    /// A widget displayed at the trailing edge of the row.
     this.trailing,
+
+    /// Called when the row is tapped. A null callback makes it non-interactive.
     this.onTap,
+
+    /// Padding around the row's content.
     this.padding,
   });
 

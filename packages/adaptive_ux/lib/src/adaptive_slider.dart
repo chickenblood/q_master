@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'adaptive_platform_widget.dart';
 
+/// A slider that uses Material or Liquid Glass styling for the active platform.
 final class AdaptiveSlider extends StatelessWidget {
   final double value;
   final double min;
@@ -21,18 +22,44 @@ final class AdaptiveSlider extends StatelessWidget {
 
   const AdaptiveSlider({
     super.key,
+
+    /// The slider's current value.
     this.value = 0.5,
+
+    /// The smallest value the slider can select.
     this.min = 0.0,
+
+    /// The largest value the slider can select.
     this.max = 1.0,
+
+    /// The number of discrete intervals, or null for a continuous slider.
     this.divisions = 10,
+
+    /// Called when the selected value changes.
     required this.onChanged,
+
+    /// Called when the user begins changing the value.
     this.onChangeStart,
+
+    /// Called when the user finishes changing the value.
     this.onChangeEnd,
+
+    /// Optional text shown above the thumb while it is being moved.
     this.label,
+
+    /// The color of the active portion of the track.
     this.activeColor,
+
+    /// The color of the inactive portion of the track.
     this.inactiveColor,
+
+    /// The slider thumb's color.
     this.thumbColor,
+
+    /// The node used to manage keyboard focus.
     this.focusNode,
+
+    /// Whether the slider should receive focus automatically.
     this.autofocus,
   });
 

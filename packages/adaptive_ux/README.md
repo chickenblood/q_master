@@ -1,8 +1,20 @@
 # Adaptive UX
 
-Flutter controls and navigation that adapt to Material on Android and
-Cupertino and Liquid Glass on iOS. The package supports Android and iOS and
-requires Flutter 3.50 or newer.
+Adaptive UX provides Flutter controls that use Material on Android and
+Cupertino and Liquid Glass on iOS.
+
+Unlike some other packages that use unstable native platform integration, this uses pure Flutter code to render Liquid Glass widgets.
+
+## Features
+
+- Navigation: adaptive scaffolds, app bars, tab bars, and button bars.
+- Controls: buttons, menus, sliders, switches, segmented controls, and dialogs.
+- Content: text, text fields, list tiles, activity indicators, and icons.
+
+## Requirements
+
+- Flutter 3.50 or newer and Dart 3.13 or newer.
+- Android or iOS.
 
 ## Installation
 
@@ -14,26 +26,67 @@ dependencies:
     path: packages/adaptive_ux
 ```
 
-After publication, add it with `flutter pub add adaptive_ux`.
+Once published, add it to your app with:
+
+```sh
+flutter pub add adaptive_ux
+```
 
 ## Usage
 
-Import the public library and use its adaptive widgets:
+The following example supplies the split Material theme and localizations used
+by the adaptive controls. It also supplies a Flutter Material theme for Liquid
+Glass widgets. Add `material_ui` and `cupertino_ui` as direct dependencies if
+you import them in your app.
 
 ```dart
 import 'package:adaptive_ux/adaptive_ux.dart';
-import 'package:flutter/widgets.dart';
+import 'package:cupertino_ui/cupertino_ui.dart' as cupertino;
+import 'package:flutter/material.dart' as flutter;
+import 'package:material_ui/material_ui.dart' as material;
 
-Widget startButton(VoidCallback onStart) => AdaptiveTextButton(
-  onPressed: onStart,
-  child: const Text('Start'),
-);
+void main() => flutter.runApp(const ExampleApp());
+
+class ExampleApp extends flutter.StatelessWidget {
+  const ExampleApp({super.key});
+
+  @override
+  flutter.Widget build(flutter.BuildContext context) => flutter.MaterialApp(
+    localizationsDelegates: const [
+      material.GlobalMaterialLocalizations.delegate,
+      cupertino.GlobalCupertinoLocalizations.delegate,
+    ],
+    builder: (context, child) => material.Theme(
+      data: material.ThemeData(
+        appBarTheme: const material.AppBarTheme(
+          backgroundColor: flutter.Color(0xff333333),
+        ),
+      ),
+      child: child!,
+    ),
+    home: AdaptiveScaffold(
+      appBar: const AdaptiveAppBar(title: flutter.Text('Adaptive UX')),
+      body: flutter.Center(
+        child: AdaptiveTextButton(
+          onPressed: () {},
+          child: const flutter.Text('Start'),
+        ),
+      ),
+    ),
+  );
+}
 ```
 
-The controls use themes from `material_ui` and `cupertino_ui`; the Liquid Glass
-controls also use `liquid_glass_widgets`. Supply the appropriate themes and
-localizations in the host app. `AdaptiveScaffold`, `AdaptiveAppBar`, and
-`AdaptiveTabBar` provide adaptive navigation chrome.
+Keep the Flutter and split-package themes in sync when changing brightness or
+colors, and ensure pushed routes inherit them. The widgets use the active
+`material_ui` theme to choose their platform-specific implementation.
+
+For the full API, see the generated documentation after the package is
+published.
+
+## Used by
+
+- [Q Master](https://github.com/chickenblood/q_master) — an F3 workout companion.
 
 ## Development
 
@@ -45,6 +98,6 @@ flutter analyze
 flutter test
 ```
 
-## License
+## Licenses
 
 MIT. See [LICENSE](LICENSE).

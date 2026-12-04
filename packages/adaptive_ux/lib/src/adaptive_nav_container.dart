@@ -17,12 +17,26 @@ final class AdaptiveNavContainer extends StatelessWidget {
 
   const AdaptiveNavContainer({
     super.key,
+
+    /// The container's width.
     this.width,
+
+    /// The container's height.
     this.height,
+
+    /// Padding applied to the child.
     this.padding,
+
+    /// How the child is aligned within the container.
     this.alignment,
+
+    /// Empty space around the container.
     this.margin,
+
+    /// The container's background color.
     this.color,
+
+    /// The widget displayed inside the container.
     this.child,
   });
 
