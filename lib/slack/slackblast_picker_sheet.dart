@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:adaptive_ui/adaptive_ui.dart';
+import 'package:adaptive_ux/adaptive_ux.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';

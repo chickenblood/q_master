@@ -1,4 +1,4 @@
-import 'package:adaptive_ui/adaptive_ui.dart';
+import 'package:adaptive_ux/adaptive_ux.dart';
 import 'package:cupertino_ui/cupertino_ui.dart' as cupertino;
 import 'package:flutter/foundation.dart';
 // ignore: deprecated_member_use

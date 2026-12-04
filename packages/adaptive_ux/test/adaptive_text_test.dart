@@ -1,4 +1,4 @@
-import 'package:adaptive_ui/adaptive_ui.dart';
+import 'package:adaptive_ux/adaptive_ux.dart';
 import 'package:flutter/foundation.dart';
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart' as legacy;

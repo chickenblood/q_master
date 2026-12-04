@@ -1,4 +1,4 @@
-import 'package:adaptive_ui/adaptive_ui.dart';
+import 'package:adaptive_ux/adaptive_ux.dart';
 import 'package:dots_indicator/dots_indicator.dart';
 import 'package:material_ui/material_ui.dart';
 

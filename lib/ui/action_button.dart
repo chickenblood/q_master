@@ -1,4 +1,4 @@
-import 'package:adaptive_ui/adaptive_ui.dart';
+import 'package:adaptive_ux/adaptive_ux.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// ActionButton — A large, attention-grabbing button used for primary actions

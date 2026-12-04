@@ -5,8 +5,8 @@ import 'adaptive_platform_widget.dart';
 
 /// A class representing an item in the adaptive button bar.
 ///
-/// Each item has an optional [label], a required [icon], an optional [id],
-/// and a required [onPressed] callback.
+/// Each item has a required [icon], an optional [id], and a required
+/// [onPressed] callback.
 final class AdaptiveButtonBarItem {
   final Widget icon;
   final Object? id;

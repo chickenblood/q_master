@@ -1,3 +1,6 @@
+/// Platform-adaptive controls and navigation for Android and iOS.
+library;
+
 export 'src/adaptive_accessory_action_item.dart';
 export 'src/adaptive_activity_indicator.dart';
 export 'src/adaptive_alert_dialog.dart';

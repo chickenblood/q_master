@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:adaptive_ui/adaptive_ui.dart';
+import 'package:adaptive_ux/adaptive_ux.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:q_master/ai_clients/gemini_client.dart';

@@ -6,8 +6,7 @@ import 'adaptive_platform_widget.dart';
 
 /// A class representing an item in the adaptive tab bar.
 ///
-/// Each item has an optional [label], a required [icon], an optional [id],
-/// and a required [onPressed] callback.
+/// Each item has an optional [label], a required [icon], and an optional [id].
 final class AdaptiveTabItem {
   final String? label;
   final Widget icon;

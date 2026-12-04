@@ -1,6 +1,6 @@
 import 'dart:math';
 
-import 'package:adaptive_ui/adaptive_ui.dart';
+import 'package:adaptive_ux/adaptive_ux.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:q_master/ui/media_query.dart';
 import 'package:text_autosize/text_autosize.dart';

@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 
-import 'package:adaptive_ui/adaptive_ui.dart';
+import 'package:adaptive_ux/adaptive_ux.dart';
 import 'package:flutter/foundation.dart' show listEquals;
 import 'package:just_audio/just_audio.dart';
 import 'package:logger/logger.dart';
