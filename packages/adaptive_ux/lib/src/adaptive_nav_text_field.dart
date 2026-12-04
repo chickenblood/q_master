@@ -33,26 +33,68 @@ final class AdaptiveNavTextField extends StatelessWidget {
 
   const AdaptiveNavTextField({
     super.key,
+
+    /// The field's label on Material and placeholder on iOS.
     this.label,
+
+    /// Controls the text being edited.
     this.controller,
+
+    /// Whether the field accepts input.
     this.enabled = true,
+
+    /// Space around the field's content.
     this.padding = EdgeInsets.zero,
+
+    /// The node used to manage keyboard focus.
     this.focusNode,
+
+    /// The style applied to the entered text.
     this.textStyle,
+
+    /// An optional widget displayed before the text.
     this.prefixIcon,
+
+    /// An optional widget displayed after the text.
     this.suffixIcon,
+
+    /// The type of keyboard to display.
     this.keyboardType,
+
+    /// The action button shown on the keyboard.
     this.textInputAction,
+
+    /// Whether to obscure the text, such as for a password.
     this.obscureText,
+
+    /// The maximum number of lines. Defaults to one.
     this.maxLines = 1,
+
+    /// The minimum number of lines to occupy.
     this.minLines,
+
+    /// The maximum number of characters allowed.
     this.maxLength,
+
+    /// Called when the field's value changes.
     this.onChanged,
+
+    /// Called when the user submits the field.
     this.onSubmitted,
+
+    /// Formatters applied to user input.
     this.inputFormatters,
+
+    /// How the entered text is capitalized.
     this.textCapitalization,
+
+    /// Whether the text can be changed by the user.
     this.readOnly,
+
+    /// Whether to focus this field automatically.
     this.autofocus,
+
+    /// Called when a tap occurs outside the field.
     this.onTapOutside,
   });
   @override

@@ -31,12 +31,27 @@ final class AdaptiveScaffold extends StatelessWidget {
 
   const AdaptiveScaffold({
     super.key,
+
+    /// The primary content displayed in the scaffold.
     required this.body,
+
+    /// The app bar displayed above the body.
     this.appBar,
+
+    /// A bar displayed along the bottom of the scaffold.
     this.bottomBar,
+
+    /// The scaffold's background color.
     this.backgroundColor,
+
+    /// An action button displayed over the body. Its colors are ignored by the
+    /// iOS tab bar.
     this.floatingActionButton,
+
+    /// Whether the body resizes when the keyboard appears.
     this.resizeToAvoidBottomInset,
+
+    /// Whether the body extends behind the bottom bar.
     this.extendBody,
   });
 

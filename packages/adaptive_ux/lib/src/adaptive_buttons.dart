@@ -10,9 +10,17 @@ import 'adaptive_platform.dart';
 class AdaptiveIconButton extends StatelessWidget {
   const AdaptiveIconButton({
     super.key,
+
+    /// The icon displayed inside the button.
     required this.icon,
+
+    /// Called when the button is pressed. A null callback disables the button.
     required this.onPressed,
+
+    /// The button's internal padding. Used on Material and as the iOS fallback.
     this.padding,
+
+    /// Overrides [padding] on iOS.
     this.cupertinoPadding,
   });
 
@@ -47,8 +55,14 @@ class AdaptiveIconButton extends StatelessWidget {
 class AdaptiveTextButton extends StatelessWidget {
   const AdaptiveTextButton({
     super.key,
+
+    /// The widget displayed inside the button.
     required this.child,
+
+    /// Called when the button is pressed. A null callback disables the button.
     required this.onPressed,
+
+    /// The button's internal padding.
     this.padding,
   });
 
@@ -79,8 +93,14 @@ class AdaptiveTextButton extends StatelessWidget {
 class AdaptiveElevatedButton extends StatelessWidget {
   const AdaptiveElevatedButton({
     super.key,
+
+    /// The widget displayed inside the button.
     required this.child,
+
+    /// Called when the button is pressed. A null callback disables the button.
     required this.onPressed,
+
+    /// The button's background color on both platforms.
     this.color,
   });
 

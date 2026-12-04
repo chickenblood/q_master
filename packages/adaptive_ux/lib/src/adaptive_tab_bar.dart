@@ -11,7 +11,17 @@ final class AdaptiveTabItem {
   final String? label;
   final Widget icon;
   final Object? id;
-  const AdaptiveTabItem({this.label, required this.icon, this.id});
+  const AdaptiveTabItem({
+    /// Optional text displayed with the tab's icon.
+    this.label,
+
+    /// The icon displayed for this tab.
+    required this.icon,
+
+    /// Optional identifier associated with this item; current tab bars use
+    /// list position instead.
+    this.id,
+  });
 }
 
 /// A tab bar that adapts to the platform (Material or Cupertino).
@@ -32,16 +42,39 @@ final class AdaptiveTabBar extends StatefulWidget {
 
   const AdaptiveTabBar({
     super.key,
+
+    /// The tabs displayed in the bar.
     required this.items,
+
+    /// The index of the currently selected tab.
     this.selectedIndex = 0,
+
+    /// Called with the index when a tab is selected.
     required this.onTabSelected,
+
+    /// Whether the bar is visible.
     this.visible = true,
+
+    /// The selected tab's icon color.
     this.selectedIconColor,
+
+    /// The unselected tab icon color. Applied on Material; the iOS bar chooses
+    /// its own unselected color.
     this.unselectedIconColor,
+
+    /// The scroll controller used by the iOS bar to minimize while scrolling.
     this.scrollController,
+
+    /// An optional trailing action. Displayed on iOS; not used by Material.
     this.trailingButton,
+
+    /// The size of tab icons.
     this.iconSize,
+
+    /// The text style for the selected tab's label.
     this.selectedLabelStyle,
+
+    /// The text style for unselected tab labels.
     this.unselectedLabelStyle,
   });
 

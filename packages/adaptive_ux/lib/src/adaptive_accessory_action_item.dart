@@ -22,19 +22,43 @@ final class AdaptiveAccessoryActionItem {
 
   /// Creates a standard action item with an icon and a callback.
   const AdaptiveAccessoryActionItem({
+    /// The icon displayed for this action.
     required this.icon,
+
+    /// Optional identifier used as the Material floating action button's hero
+    /// tag.
     this.id,
+
+    /// The icon color on Material. Liquid Glass chooses its own foreground
+    /// color.
     this.foregroundColor,
+
+    /// The button color on Material. Liquid Glass chooses its own background
+    /// color.
     this.backgroundColor,
+
+    /// Called when the action is selected. On iOS, receives the Glass morph
+    /// anchor; on Material, the anchor is null.
     required this.onPressed,
   }) : menuItems = const [];
 
   /// Creates an action item that invokes a menu when tapped.
   const AdaptiveAccessoryActionItem.menu({
+    /// The icon displayed for the menu trigger.
     required this.icon,
+
+    /// The menu options shown when the trigger is selected.
     required this.menuItems,
+
+    /// Optional identifier associated with the action.
     this.id,
+
+    /// The icon color on Material. Liquid Glass chooses its own foreground
+    /// color.
     this.foregroundColor,
+
+    /// The button color on Material. Liquid Glass chooses its own background
+    /// color.
     this.backgroundColor,
   }) : onPressed = _noOp,
        assert(

@@ -9,7 +9,11 @@ class AdaptivePlatformWidget extends StatelessWidget {
 
   const AdaptivePlatformWidget({
     super.key,
+
+    /// Builds the Material variant using the current build context.
     required this.material,
+
+    /// Builds the Cupertino variant using the current build context.
     required this.cupertino,
   });
 

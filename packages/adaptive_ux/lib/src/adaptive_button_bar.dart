@@ -12,8 +12,14 @@ final class AdaptiveButtonBarItem {
   final Object? id;
   final VoidCallback onPressed;
   const AdaptiveButtonBarItem({
+    /// The icon displayed for this action.
     required this.icon,
+
+    /// Optional identifier associated with this item; current button bars do
+    /// not use it.
     this.id,
+
+    /// Called when the item is selected.
     required this.onPressed,
   });
 }
@@ -28,7 +34,11 @@ final class AdaptiveButtonBar extends StatelessWidget {
 
   const AdaptiveButtonBar({
     super.key,
+
+    /// The actions displayed in the bar.
     required this.items,
+
+    /// How the actions are arranged along the bar's main axis.
     this.mainAxisAlignment = .end,
   });
 
