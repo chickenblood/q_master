@@ -47,7 +47,7 @@ void main() {
       addTearDown(router.dispose);
       await tester.pumpWidget(
         ProviderScope(
-          child: QMasterApp(
+          child: QMasterApp.router(
             routerConfig: router,
             themeMode: modern.ThemeMode.dark,
           ),
@@ -128,7 +128,7 @@ void main() {
           child: ValueListenableBuilder<modern.ThemeMode>(
             valueListenable: mode,
             builder: (_, themeMode, _) =>
-                QMasterApp(routerConfig: router, themeMode: themeMode),
+                QMasterApp.router(routerConfig: router, themeMode: themeMode),
           ),
         ),
       );

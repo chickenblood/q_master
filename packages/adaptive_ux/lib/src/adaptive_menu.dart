@@ -75,10 +75,8 @@ final class AdaptiveMenu extends StatelessWidget {
             menuWidth: 280,
             autoAdjustToScreen: true,
             menuPadding: const EdgeInsets.symmetric(horizontal: 12),
-            triggerBuilder: (context, toggleMenu) => AdaptiveIconButton(
-              icon: icon,
-              onPressed: toggleMenu,
-            ),
+            triggerBuilder: (context, toggleMenu) =>
+                AdaptiveIconButton(icon: icon, onPressed: toggleMenu),
             items: _glassItems,
           ),
     material: (context) => MenuAnchor(

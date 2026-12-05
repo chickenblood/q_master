@@ -8,8 +8,8 @@ import 'package:flutter/material.dart' as legacy;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart' as material;
-import 'package:q_master/theme/theme.dart' as gloom;
-import 'package:q_master/theme/transition_theme.dart';
+
+import '../support/test_app.dart';
 
 void main() {
   for (final platform in [TargetPlatform.android, TargetPlatform.iOS]) {
@@ -18,19 +18,17 @@ void main() {
     ) async {
       debugDefaultTargetPlatformOverride = platform;
       addTearDown(() => debugDefaultTargetPlatformOverride = null);
-      final mode = ValueNotifier(legacy.ThemeMode.light);
+      final mode = ValueNotifier(material.ThemeMode.light);
       addTearDown(mode.dispose);
       var presses = 0;
       const padding = EdgeInsets.only(left: 0, right: 8);
 
       await tester.pumpWidget(
-        ValueListenableBuilder<legacy.ThemeMode>(
+        ValueListenableBuilder<material.ThemeMode>(
           valueListenable: mode,
-          builder: (_, themeMode, _) => legacy.MaterialApp(
-            theme: gloom.lightTheme().copyWith(platform: platform),
-            darkTheme: gloom.darkTheme().copyWith(platform: platform),
+          builder: (_, themeMode, _) => qMasterTestApp(
             themeMode: themeMode,
-            builder: (_, child) => TransitionTheme(child: child!),
+
             home: legacy.Scaffold(
               body: Column(
                 children: [
@@ -95,7 +93,7 @@ void main() {
           expect(newStyle.color, oldStyle.color);
           expect(
             material.Theme.of(newContext).brightness,
-            mode.value == legacy.ThemeMode.dark
+            mode.value == material.ThemeMode.dark
                 ? Brightness.dark
                 : Brightness.light,
           );
@@ -112,7 +110,7 @@ void main() {
           );
           expect(
             cupertino.CupertinoTheme.of(newContext).brightness,
-            mode.value == legacy.ThemeMode.dark
+            mode.value == material.ThemeMode.dark
                 ? Brightness.dark
                 : Brightness.light,
           );
@@ -123,7 +121,7 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('new tile')));
       await tester.pumpAndSettle();
       expect(presses, 1);
-      mode.value = legacy.ThemeMode.dark;
+      mode.value = material.ThemeMode.dark;
       await tester.pumpAndSettle();
       expectParity();
     });

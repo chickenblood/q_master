@@ -1,4 +1,3 @@
-import 'package:cupertino_ui/cupertino_ui.dart' as cupertino;
 import 'package:flutter/foundation.dart';
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart' as legacy;
@@ -6,12 +5,11 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart' as material;
-import 'package:q_master/l10n/l10n.dart';
 import 'package:q_master/model/exicon.dart';
 import 'package:q_master/services/exicon_fetcher.dart';
-import 'package:q_master/theme/theme.dart' as gloom;
-import 'package:q_master/theme/transition_theme.dart';
 import 'package:q_master/workouts/workout_auto_completions.dart';
+
+import '../support/test_app.dart';
 
 void main() {
   for (final platform in [TargetPlatform.android, TargetPlatform.iOS]) {
@@ -32,14 +30,9 @@ void main() {
               ],
             ),
           ],
-          child: legacy.MaterialApp(
-            theme: gloom.darkTheme().copyWith(platform: platform),
-            localizationsDelegates: [
-              ...L10n.localizationsDelegates,
-              material.GlobalMaterialLocalizations.delegate,
-              cupertino.GlobalCupertinoLocalizations.delegate,
-            ],
-            builder: (_, child) => TransitionTheme(child: child!),
+          child: qMasterTestApp(
+            themeMode: material.ThemeMode.dark,
+
             home: legacy.Scaffold(
               body: WorkoutAutocompleteTextField(
                 textEditingController: controller,

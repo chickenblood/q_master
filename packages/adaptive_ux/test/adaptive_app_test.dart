@@ -108,6 +108,39 @@ void main() {
       expectTheme('root route', Brightness.dark);
     });
   }
+  for (final platform in [TargetPlatform.android, TargetPlatform.iOS]) {
+    testWidgets('home constructor hosts the child on $platform', (
+      tester,
+    ) async {
+      debugDefaultTargetPlatformOverride = platform;
+      addTearDown(() => debugDefaultTargetPlatformOverride = null);
+
+      await tester.pumpWidget(
+        AdaptiveApp(
+          home: Builder(
+            builder: (context) => const SizedBox(key: ValueKey('home')),
+          ),
+          lightTheme: legacy.ThemeData(),
+          darkTheme: legacy.ThemeData.dark(),
+          materialLightTheme: material.ThemeData(),
+          materialDarkTheme: material.ThemeData.dark(),
+          themeMode: material.ThemeMode.light,
+        ),
+      );
+
+      final context = tester.element(find.byKey(const ValueKey('home')));
+      expect(isMaterialPlatform(context), platform == TargetPlatform.android);
+      expect(material.Theme.of(context).platform, platform);
+      expect(
+        find.byType(cupertino.CupertinoApp),
+        platform == TargetPlatform.iOS ? findsOneWidget : findsNothing,
+      );
+      expect(
+        find.byType(legacy.MaterialApp),
+        platform == TargetPlatform.android ? findsOneWidget : findsNothing,
+      );
+    });
+  }
 }
 
 class _TestRouterDelegate extends RouterDelegate<Object>

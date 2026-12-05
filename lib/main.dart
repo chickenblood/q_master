@@ -69,7 +69,7 @@ final class _MainAppState extends State<_MainApp> {
   Widget build(BuildContext context) {
     return ListenableBuilder(
       listenable: SharedAppPrefs.instance.theme,
-      builder: (_, _) => QMasterApp(
+      builder: (_, _) => QMasterApp.router(
         routerConfig: _router,
         themeMode: ThemeMode.values[SharedAppPrefs.instance.theme.value],
         builder: (context, child) =>

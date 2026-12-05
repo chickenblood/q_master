@@ -1,14 +1,12 @@
 import 'package:adaptive_ux/adaptive_ux.dart';
-import 'package:cupertino_ui/cupertino_ui.dart' as cupertino;
 import 'package:flutter/foundation.dart';
-// ignore: deprecated_member_use
-import 'package:flutter/material.dart' as legacy;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart' as material;
-import 'package:q_master/l10n/l10n.dart';
 import 'package:q_master/near_me/near_me_tab.dart';
 import 'package:webview_flutter_platform_interface/webview_flutter_platform_interface.dart';
+
+import '../support/test_app.dart';
 
 class _WebViewPlatform extends WebViewPlatform {
   late _WebViewController controller;
@@ -111,16 +109,7 @@ void main() {
       addTearDown(primary.dispose);
 
       await tester.pumpWidget(
-        legacy.MaterialApp(
-          theme: legacy.ThemeData(
-            brightness: Brightness.light,
-            platform: platform,
-          ),
-          localizationsDelegates: [
-            ...L10n.localizationsDelegates,
-            material.GlobalMaterialLocalizations.delegate,
-            cupertino.GlobalCupertinoLocalizations.delegate,
-          ],
+        qMasterTestApp(
           builder: (_, child) => ValueListenableBuilder<Brightness>(
             valueListenable: brightness,
             builder: (_, value, _) => ValueListenableBuilder<Color>(

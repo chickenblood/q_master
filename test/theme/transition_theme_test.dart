@@ -204,8 +204,10 @@ void main() {
             ProviderScope(
               child: ValueListenableBuilder<modern.ThemeMode>(
                 valueListenable: mode,
-                builder: (_, themeMode, _) =>
-                    QMasterApp(routerConfig: router, themeMode: themeMode),
+                builder: (_, themeMode, _) => QMasterApp.router(
+                  routerConfig: router,
+                  themeMode: themeMode,
+                ),
               ),
             ),
           );
@@ -386,7 +388,7 @@ void main() {
       ValueListenableBuilder<modern.ThemeMode>(
         valueListenable: mode,
         builder: (_, themeMode, _) =>
-            QMasterApp(routerConfig: router, themeMode: themeMode),
+            QMasterApp.router(routerConfig: router, themeMode: themeMode),
       ),
     );
     await tester.pumpAndSettle();

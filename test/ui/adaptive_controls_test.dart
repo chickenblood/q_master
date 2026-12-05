@@ -7,13 +7,13 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart' as glass;
 import 'package:material_ui/material_ui.dart' as material;
-import 'package:q_master/l10n/l10n.dart';
 import 'package:q_master/theme/theme.dart' as gloom;
-import 'package:q_master/theme/transition_theme.dart';
 
 import 'package:q_master/ui/dismissible_row.dart';
 import 'package:q_master/ui/expandable_fab.dart' as fab;
 import 'package:q_master/ui/q_master_icons.dart';
+
+import '../support/test_app.dart';
 
 void main() {
   testWidgets('Q Master icons follow the theme platform', (tester) async {
@@ -31,7 +31,7 @@ void main() {
       TargetPlatform.android,
     ]) {
       await tester.pumpWidget(
-        legacy.MaterialApp(
+        qMasterTestApp(
           builder: (_, child) => material.Theme(
             data: material.ThemeData(platform: platform),
             child: child!,
@@ -74,9 +74,9 @@ void main() {
   testWidgets('expandable FAB opens and invokes an action', (tester) async {
     var presses = 0;
     await tester.pumpWidget(
-      legacy.MaterialApp(
-        theme: gloom.darkTheme(),
-        builder: (_, child) => TransitionTheme(child: child!),
+      qMasterTestApp(
+        themeMode: material.ThemeMode.dark,
+
         home: legacy.Scaffold(
           body: SizedBox(
             height: 300,
@@ -109,34 +109,30 @@ void main() {
   ) async {
     const lightError = Color(0xff9a1234);
     const darkError = Color(0xffef5678);
-    final mode = ValueNotifier(legacy.ThemeMode.light);
+    final mode = ValueNotifier(material.ThemeMode.light);
     final dismissed = ValueNotifier(false);
     addTearDown(mode.dispose);
     addTearDown(dismissed.dispose);
 
     await tester.pumpWidget(
-      ValueListenableBuilder<legacy.ThemeMode>(
+      ValueListenableBuilder<material.ThemeMode>(
         valueListenable: mode,
-        builder: (_, themeMode, _) => legacy.MaterialApp(
-          theme: gloom.lightTheme(),
-          darkTheme: gloom.darkTheme(),
+        builder: (_, themeMode, _) => qMasterTestApp(
           themeMode: themeMode,
-          builder: (_, child) => TransitionTheme(
-            child: Builder(
-              builder: (context) {
-                final theme = material.Theme.of(context);
-                return material.Theme(
-                  data: theme.copyWith(
-                    colorScheme: theme.colorScheme.copyWith(
-                      error: themeMode == legacy.ThemeMode.light
-                          ? lightError
-                          : darkError,
-                    ),
+          builder: (_, child) => Builder(
+            builder: (context) {
+              final theme = material.Theme.of(context);
+              return material.Theme(
+                data: theme.copyWith(
+                  colorScheme: theme.colorScheme.copyWith(
+                    error: themeMode == material.ThemeMode.light
+                        ? lightError
+                        : darkError,
                   ),
-                  child: child!,
-                );
-              },
-            ),
+                ),
+                child: child!,
+              );
+            },
           ),
           home: legacy.Scaffold(
             body: ValueListenableBuilder<bool>(
@@ -159,7 +155,7 @@ void main() {
                 as Container)
             .color;
     expect(backgroundColor(), lightError);
-    mode.value = legacy.ThemeMode.dark;
+    mode.value = material.ThemeMode.dark;
     await tester.pumpAndSettle();
     expect(backgroundColor(), darkError);
     await tester.drag(find.text('Workout'), const Offset(-700, 0));
@@ -173,7 +169,7 @@ void main() {
       (tester) async {
         debugDefaultTargetPlatformOverride = platform;
         addTearDown(() => debugDefaultTargetPlatformOverride = null);
-        final mode = ValueNotifier(legacy.ThemeMode.light);
+        final mode = ValueNotifier(material.ThemeMode.light);
         final controller = TextEditingController();
         addTearDown(mode.dispose);
         addTearDown(controller.dispose);
@@ -183,18 +179,11 @@ void main() {
         var buttonPresses = 0;
 
         await tester.pumpWidget(
-          ValueListenableBuilder<legacy.ThemeMode>(
+          ValueListenableBuilder<material.ThemeMode>(
             valueListenable: mode,
-            builder: (_, themeMode, _) => legacy.MaterialApp(
-              theme: gloom.lightTheme().copyWith(platform: platform),
-              darkTheme: gloom.darkTheme().copyWith(platform: platform),
+            builder: (_, themeMode, _) => qMasterTestApp(
               themeMode: themeMode,
-              localizationsDelegates: [
-                ...L10n.localizationsDelegates,
-                material.GlobalMaterialLocalizations.delegate,
-                cupertino.GlobalCupertinoLocalizations.delegate,
-              ],
-              builder: (_, child) => TransitionTheme(child: child!),
+
               home: legacy.Scaffold(
                 body: Column(
                   children: [
@@ -250,7 +239,7 @@ void main() {
         expect(controller.text, 'Merkin');
         expect(buttonPresses, 1);
 
-        mode.value = legacy.ThemeMode.dark;
+        mode.value = material.ThemeMode.dark;
         await tester.pumpAndSettle();
         if (platform == TargetPlatform.iOS) {
           expect(

@@ -11,7 +11,6 @@ void main() {
   testWidgets('icons follow the theme platform, or Material on web', (
     tester,
   ) async {
-    debugDefaultTargetPlatformOverride = TargetPlatform.android;
     addTearDown(() => debugDefaultTargetPlatformOverride = null);
 
     Map<String, IconData> icons = {};
@@ -21,6 +20,7 @@ void main() {
       TargetPlatform.macOS,
       TargetPlatform.android,
     ]) {
+      debugDefaultTargetPlatformOverride = platform;
       await tester.pumpWidget(
         testApp(
           platform: platform,

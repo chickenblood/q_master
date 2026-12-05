@@ -7,10 +7,10 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart' as material;
-import 'package:q_master/l10n/l10n.dart';
 import 'package:q_master/slack/slackblast_search_field.dart';
 import 'package:q_master/theme/theme.dart' as gloom;
-import 'package:q_master/theme/transition_theme.dart';
+
+import '../support/test_app.dart';
 
 void main() {
   for (final platform in [TargetPlatform.android, TargetPlatform.iOS]) {
@@ -20,9 +20,9 @@ void main() {
       debugDefaultTargetPlatformOverride = platform;
       addTearDown(() => debugDefaultTargetPlatformOverride = null);
       await tester.pumpWidget(
-        legacy.MaterialApp(
-          theme: gloom.darkTheme().copyWith(platform: platform),
-          builder: (_, child) => TransitionTheme(child: child!),
+        qMasterTestApp(
+          themeMode: material.ThemeMode.dark,
+
           home: const legacy.Scaffold(body: AdaptiveActivityIndicator()),
         ),
       );
@@ -45,14 +45,7 @@ void main() {
       String? submitted;
 
       await tester.pumpWidget(
-        legacy.MaterialApp(
-          theme: gloom.lightTheme().copyWith(platform: platform),
-          localizationsDelegates: [
-            ...L10n.localizationsDelegates,
-            material.GlobalMaterialLocalizations.delegate,
-            cupertino.GlobalCupertinoLocalizations.delegate,
-          ],
-          builder: (_, child) => TransitionTheme(child: child!),
+        qMasterTestApp(
           home: legacy.Scaffold(
             body: AdaptiveTextField(
               controller: controller,
@@ -79,7 +72,7 @@ void main() {
       debugDefaultTargetPlatformOverride = platform;
       addTearDown(() => debugDefaultTargetPlatformOverride = null);
 
-      final mode = ValueNotifier(legacy.ThemeMode.light);
+      final mode = ValueNotifier(material.ThemeMode.light);
       final controller = TextEditingController();
       final focusNode = FocusNode();
       final changes = <String>[];
@@ -88,19 +81,11 @@ void main() {
       addTearDown(focusNode.dispose);
 
       await tester.pumpWidget(
-        ValueListenableBuilder<legacy.ThemeMode>(
+        ValueListenableBuilder<material.ThemeMode>(
           valueListenable: mode,
-          builder: (_, themeMode, _) => legacy.MaterialApp(
-            theme: gloom.lightTheme().copyWith(platform: platform),
-            darkTheme: gloom.darkTheme().copyWith(platform: platform),
+          builder: (_, themeMode, _) => qMasterTestApp(
             themeMode: themeMode,
-            localizationsDelegates: [
-              ...L10n.localizationsDelegates,
-              material.GlobalMaterialLocalizations.delegate,
-              cupertino.GlobalCupertinoLocalizations.delegate,
-            ],
-            supportedLocales: L10n.supportedLocales,
-            builder: (_, child) => TransitionTheme(child: child!),
+
             home: legacy.Scaffold(
               body: SlackblastSearchField(
                 controller: controller,
@@ -120,7 +105,7 @@ void main() {
       expect(focusNode.hasFocus, isTrue);
       expect(changes.last, 'Merkin');
 
-      mode.value = legacy.ThemeMode.dark;
+      mode.value = material.ThemeMode.dark;
       await tester.pumpAndSettle();
       expect(controller.text, 'Merkin');
       expect(focusNode.hasFocus, isTrue);

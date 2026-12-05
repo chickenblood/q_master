@@ -8,10 +8,10 @@ import 'package:flutter/material.dart' as legacy;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart' as material;
-import 'package:q_master/l10n/l10n.dart';
 import 'package:q_master/theme/theme.dart' as gloom;
-import 'package:q_master/theme/transition_theme.dart';
 import 'package:q_master/ui/action_button.dart';
+
+import '../support/test_app.dart';
 
 void main() {
   for (final platform in [TargetPlatform.android, TargetPlatform.iOS]) {
@@ -25,14 +25,7 @@ void main() {
       const color = Color(0xffc25135);
 
       await tester.pumpWidget(
-        legacy.MaterialApp(
-          theme: gloom.lightTheme().copyWith(platform: platform),
-          localizationsDelegates: [
-            ...L10n.localizationsDelegates,
-            material.GlobalMaterialLocalizations.delegate,
-            cupertino.GlobalCupertinoLocalizations.delegate,
-          ],
-          builder: (_, child) => TransitionTheme(child: child!),
+        qMasterTestApp(
           home: legacy.Scaffold(
             body: Column(
               children: [
@@ -203,17 +196,15 @@ void main() {
     ) async {
       debugDefaultTargetPlatformOverride = platform;
       addTearDown(() => debugDefaultTargetPlatformOverride = null);
-      final mode = ValueNotifier(legacy.ThemeMode.light);
+      final mode = ValueNotifier(material.ThemeMode.light);
       addTearDown(mode.dispose);
       var presses = 0;
       await tester.pumpWidget(
-        ValueListenableBuilder<legacy.ThemeMode>(
+        ValueListenableBuilder<material.ThemeMode>(
           valueListenable: mode,
-          builder: (_, themeMode, _) => legacy.MaterialApp(
-            theme: gloom.lightTheme().copyWith(platform: platform),
-            darkTheme: gloom.darkTheme().copyWith(platform: platform),
+          builder: (_, themeMode, _) => qMasterTestApp(
             themeMode: themeMode,
-            builder: (_, child) => TransitionTheme(child: child!),
+
             home: legacy.Scaffold(
               body: Column(
                 children: [
@@ -242,7 +233,7 @@ void main() {
       }
 
       expect(backgroundColor(), gloom.lightTheme().colorScheme.primary);
-      mode.value = legacy.ThemeMode.dark;
+      mode.value = material.ThemeMode.dark;
       await tester.pumpAndSettle();
       expect(backgroundColor(), gloom.darkTheme().colorScheme.primary);
       expect(
@@ -261,19 +252,15 @@ void main() {
   ) async {
     debugDefaultTargetPlatformOverride = TargetPlatform.android;
     addTearDown(() => debugDefaultTargetPlatformOverride = null);
-    final mode = ValueNotifier(legacy.ThemeMode.light);
+    final mode = ValueNotifier(material.ThemeMode.light);
     addTearDown(mode.dispose);
     var presses = 0;
     await tester.pumpWidget(
-      ValueListenableBuilder<legacy.ThemeMode>(
+      ValueListenableBuilder<material.ThemeMode>(
         valueListenable: mode,
-        builder: (_, themeMode, _) => legacy.MaterialApp(
-          theme: gloom.lightTheme().copyWith(platform: TargetPlatform.android),
-          darkTheme: gloom.darkTheme().copyWith(
-            platform: TargetPlatform.android,
-          ),
+        builder: (_, themeMode, _) => qMasterTestApp(
           themeMode: themeMode,
-          builder: (_, child) => TransitionTheme(child: child!),
+
           home: legacy.Scaffold(
             body: AdaptiveMenu(
               icon: const Icon(legacy.Icons.more_vert),
@@ -296,7 +283,7 @@ void main() {
       tester.widget<Text>(find.text('Edit')).style!.color,
       gloom.lightTheme().textTheme.titleLarge!.color,
     );
-    mode.value = legacy.ThemeMode.dark;
+    mode.value = material.ThemeMode.dark;
     await tester.pumpAndSettle();
     expect(
       tester.widget<Text>(find.text('Edit')).style!.color,

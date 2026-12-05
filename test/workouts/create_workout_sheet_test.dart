@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
+
 import 'package:adaptive_ux/adaptive_ux.dart';
 import 'package:flutter/gestures.dart';
 // ignore: deprecated_member_use
@@ -8,16 +10,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart' as modern;
-import 'package:q_master/l10n/l10n.dart';
 import 'package:q_master/model/workout.dart';
 import 'package:q_master/model/workout_list_controller.dart';
 
 import 'package:q_master/workouts/create_workout_sheet.dart';
 
-const _localizationsDelegates = [
-  ...L10n.localizationsDelegates,
-  modern.GlobalMaterialLocalizations.delegate,
-];
+import '../support/test_app.dart';
 
 Future<void> _pumpEditor(WidgetTester tester) async {
   await tester.pump();
@@ -45,10 +43,100 @@ Future<void> _saveEditor(WidgetTester tester, _PopObserver observer) async {
   await _pumpEditor(tester);
 }
 
+/// Runs [body] on Android, resetting the override before test invariants run.
+void _testOnAndroid(String description, WidgetTesterCallback body) {
+  testWidgets(description, (tester) async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.android;
+    try {
+      await body(tester);
+    } finally {
+      debugDefaultTargetPlatformOverride = null;
+    }
+  });
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('saving an edited new workout replaces it instead of adding it', (
+  _testOnAndroid(
+    'saving an edited new workout replaces it instead of adding it',
+    (tester) async {
+      final tempDir = (await tester.runAsync(
+        () => Directory.systemTemp.createTemp('create_workout_sheet_test_'),
+      ))!;
+      addTearDown(() => tempDir.delete(recursive: true));
+
+      final container = ProviderContainer(
+        overrides: [
+          workoutListControllerProvider.overrideWith(
+            () => WorkoutListController(
+              filenameProvider: () async => '${tempDir.path}/workouts.json',
+            ),
+          ),
+        ],
+      );
+      addTearDown(container.dispose);
+
+      await tester.runAsync(
+        () => container
+            .read(workoutListControllerProvider.notifier)
+            .loadFromDisk(),
+      );
+
+      final navigatorKey = GlobalKey<NavigatorState>();
+      final observer = _PopObserver();
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: qMasterTestApp(
+            navigatorKey: navigatorKey,
+            navigatorObservers: [observer],
+            home: const Scaffold(),
+          ),
+        ),
+      );
+      navigatorKey.currentState!.push<void>(
+        MaterialPageRoute(builder: (_) => const CreateWorkoutSheet()),
+      );
+      await _pumpEditor(tester);
+
+      final workoutNameField = find.descendant(
+        of: find.byType(AdaptiveNavTextField),
+        matching: find.byType(modern.TextField),
+      );
+      expect(workoutNameField, findsOneWidget);
+
+      await tester.enterText(workoutNameField, 'First version');
+      await _pumpEditor(tester);
+      await _saveEditor(tester, observer);
+
+      expect(container.read(workoutListControllerProvider), hasLength(1));
+      expect(
+        container.read(workoutListControllerProvider).single.name,
+        'First version',
+      );
+
+      navigatorKey.currentState!.push<void>(
+        MaterialPageRoute(
+          builder: (_) => CreateWorkoutSheet(
+            originalWorkout: container
+                .read(workoutListControllerProvider)
+                .single,
+          ),
+        ),
+      );
+      await _pumpEditor(tester);
+      await tester.enterText(workoutNameField, 'Updated version');
+      await _pumpEditor(tester);
+      await _saveEditor(tester, observer);
+
+      final workouts = container.read(workoutListControllerProvider);
+      expect(workouts, hasLength(1));
+      expect(workouts.single.name, 'Updated version');
+    },
+  );
+
+  _testOnAndroid('adding a section with an existing name keeps both sections', (
     tester,
   ) async {
     final tempDir = (await tester.runAsync(
@@ -77,89 +165,9 @@ void main() {
     await tester.pumpWidget(
       UncontrolledProviderScope(
         container: container,
-        child: MaterialApp(
+        child: qMasterTestApp(
           navigatorKey: navigatorKey,
           navigatorObservers: [observer],
-          theme: ThemeData(platform: TargetPlatform.android),
-          localizationsDelegates: _localizationsDelegates,
-          supportedLocales: L10n.supportedLocales,
-          home: const Scaffold(),
-        ),
-      ),
-    );
-    navigatorKey.currentState!.push<void>(
-      MaterialPageRoute(builder: (_) => const CreateWorkoutSheet()),
-    );
-    await _pumpEditor(tester);
-
-    final workoutNameField = find.descendant(
-      of: find.byType(AdaptiveNavTextField),
-      matching: find.byType(modern.TextField),
-    );
-    expect(workoutNameField, findsOneWidget);
-
-    await tester.enterText(workoutNameField, 'First version');
-    await _pumpEditor(tester);
-    await _saveEditor(tester, observer);
-
-    expect(container.read(workoutListControllerProvider), hasLength(1));
-    expect(
-      container.read(workoutListControllerProvider).single.name,
-      'First version',
-    );
-
-    navigatorKey.currentState!.push<void>(
-      MaterialPageRoute(
-        builder: (_) => CreateWorkoutSheet(
-          originalWorkout: container.read(workoutListControllerProvider).single,
-        ),
-      ),
-    );
-    await _pumpEditor(tester);
-    await tester.enterText(workoutNameField, 'Updated version');
-    await _pumpEditor(tester);
-    await _saveEditor(tester, observer);
-
-    final workouts = container.read(workoutListControllerProvider);
-    expect(workouts, hasLength(1));
-    expect(workouts.single.name, 'Updated version');
-  });
-
-  testWidgets('adding a section with an existing name keeps both sections', (
-    tester,
-  ) async {
-    final tempDir = (await tester.runAsync(
-      () => Directory.systemTemp.createTemp('create_workout_sheet_test_'),
-    ))!;
-    addTearDown(() => tempDir.delete(recursive: true));
-
-    final container = ProviderContainer(
-      overrides: [
-        workoutListControllerProvider.overrideWith(
-          () => WorkoutListController(
-            filenameProvider: () async => '${tempDir.path}/workouts.json',
-          ),
-        ),
-      ],
-    );
-    addTearDown(container.dispose);
-
-    await tester.runAsync(
-      () =>
-          container.read(workoutListControllerProvider.notifier).loadFromDisk(),
-    );
-
-    final navigatorKey = GlobalKey<NavigatorState>();
-    final observer = _PopObserver();
-    await tester.pumpWidget(
-      UncontrolledProviderScope(
-        container: container,
-        child: MaterialApp(
-          navigatorKey: navigatorKey,
-          navigatorObservers: [observer],
-          theme: ThemeData(platform: TargetPlatform.android),
-          localizationsDelegates: _localizationsDelegates,
-          supportedLocales: L10n.supportedLocales,
           home: const Scaffold(),
         ),
       ),
@@ -199,7 +207,7 @@ void main() {
     expect(sections.map((section) => section.name), ['Warm up', 'Warm up']);
   });
 
-  testWidgets('dragging an exercise moves it to another section', (
+  _testOnAndroid('dragging an exercise moves it to another section', (
     tester,
   ) async {
     final workout = Workout(
@@ -216,10 +224,7 @@ void main() {
     await tester.pumpWidget(
       UncontrolledProviderScope(
         container: container,
-        child: MaterialApp(
-          theme: ThemeData(platform: TargetPlatform.android),
-          localizationsDelegates: _localizationsDelegates,
-          supportedLocales: L10n.supportedLocales,
+        child: qMasterTestApp(
           home: CreateWorkoutSheet(originalWorkout: workout),
         ),
       ),
@@ -242,7 +247,7 @@ void main() {
     );
   });
 
-  testWidgets('dragging an exercise to the edge auto-scrolls the workout', (
+  _testOnAndroid('dragging an exercise to the edge auto-scrolls the workout', (
     tester,
   ) async {
     final workout = Workout(
@@ -262,10 +267,7 @@ void main() {
     await tester.pumpWidget(
       UncontrolledProviderScope(
         container: container,
-        child: MaterialApp(
-          theme: ThemeData(platform: TargetPlatform.android),
-          localizationsDelegates: _localizationsDelegates,
-          supportedLocales: L10n.supportedLocales,
+        child: qMasterTestApp(
           home: CreateWorkoutSheet(originalWorkout: workout),
         ),
       ),
@@ -297,7 +299,7 @@ void main() {
     await tester.pumpAndSettle();
   });
 
-  testWidgets('dropping an exercise scrolls the moved row into view', (
+  _testOnAndroid('dropping an exercise scrolls the moved row into view', (
     tester,
   ) async {
     final workout = Workout(
@@ -317,10 +319,7 @@ void main() {
     await tester.pumpWidget(
       UncontrolledProviderScope(
         container: container,
-        child: MaterialApp(
-          theme: ThemeData(platform: TargetPlatform.android),
-          localizationsDelegates: _localizationsDelegates,
-          supportedLocales: L10n.supportedLocales,
+        child: qMasterTestApp(
           home: CreateWorkoutSheet(originalWorkout: workout),
         ),
       ),

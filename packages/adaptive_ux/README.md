@@ -44,43 +44,38 @@ flutter pub add adaptive_ux
 
 ## Usage
 
-The following example supplies the split Material theme (the `ThemeData` from
-the standalone `material_ui` package, as opposed to Flutter's built-in Material
-theme) and localizations used by the adaptive controls. It also supplies a Flutter Material theme for Liquid
-Glass widgets. Add `material_ui` and `cupertino_ui` as direct dependencies if
-you import them in your app.
+`AdaptiveApp` hosts your `home` in a Material app on Android and a Cupertino
+app on iOS. It installs the split Material theme (the `ThemeData` from the
+standalone `material_ui` package, as opposed to Flutter's built-in Material
+theme) and the localizations used by the adaptive controls, and also supplies a
+Flutter Material theme for Liquid Glass widgets. Add `material_ui` as a direct
+dependency if you import it in your app.
 
 ```dart
 import 'package:adaptive_ux/adaptive_ux.dart';
-import 'package:cupertino_ui/cupertino_ui.dart' as cupertino;
 import 'package:flutter/material.dart' as flutter;
+import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart' as material;
 
-void main() => flutter.runApp(const ExampleApp());
+void main() => runApp(const ExampleApp());
 
-class ExampleApp extends flutter.StatelessWidget {
+class ExampleApp extends StatelessWidget {
   const ExampleApp({super.key});
 
   @override
-  flutter.Widget build(flutter.BuildContext context) => flutter.MaterialApp(
-    localizationsDelegates: const [
-      material.GlobalMaterialLocalizations.delegate,
-      cupertino.GlobalCupertinoLocalizations.delegate,
-    ],
-    builder: (context, child) => material.Theme(
-      data: material.ThemeData(
-        appBarTheme: const material.AppBarTheme(
-          backgroundColor: flutter.Color(0xff333333),
-        ),
-      ),
-      child: child!,
-    ),
+  Widget build(BuildContext context) => AdaptiveApp(
+    title: 'Adaptive UX',
+    lightTheme: flutter.ThemeData(),
+    darkTheme: flutter.ThemeData.dark(),
+    materialLightTheme: material.ThemeData(),
+    materialDarkTheme: material.ThemeData.dark(),
+    themeMode: material.ThemeMode.system,
     home: AdaptiveScaffold(
-      appBar: const AdaptiveAppBar(title: flutter.Text('Adaptive UX')),
-      body: flutter.Center(
+      appBar: const AdaptiveAppBar(title: Text('Adaptive UX')),
+      body: Center(
         child: AdaptiveTextButton(
           onPressed: () {},
-          child: const flutter.Text('Start'),
+          child: const Text('Start'),
         ),
       ),
     ),
@@ -88,28 +83,16 @@ class ExampleApp extends flutter.StatelessWidget {
 }
 ```
 
-Keep the Flutter and split-package themes in sync when changing brightness or
-colors, and ensure pushed routes inherit them. The widgets use the active
-`material_ui` theme to choose their platform-specific implementation.
+Apps with a router use `AdaptiveApp.router(routerConfig: …)` with the same
+theme parameters.
 
-For router-based apps, `AdaptiveApp.router` handles this theme setup above the
-root navigator and selects a Material or Cupertino app for the platform:
-
-```dart
-AdaptiveApp.router(
-  routerConfig: router,
-  lightTheme: flutterLightTheme,
-  darkTheme: flutterDarkTheme,
-  materialLightTheme: splitLightTheme,
-  materialDarkTheme: splitDarkTheme,
-  themeMode: material.ThemeMode.system,
-)
-```
-
-Provide corresponding Flutter and split Material themes, plus any app-specific
-localization delegates and supported locales. Include Flutter localization
-delegates when legacy widgets need non-English locales. On iOS and macOS, the
-app also updates the system overlay style to match the active brightness.
+Provide matching Flutter and split Material themes, and keep them in sync when
+changing brightness or colors. Add any app-specific localization delegates and
+supported locales, and include Flutter localization delegates when legacy
+widgets need non-English locales. Routes pushed on the root navigator inherit
+both themes. On iOS and macOS, the app also updates the system overlay style to
+match the active brightness. The adaptive widgets use the active `material_ui`
+theme to choose their platform-specific implementation.
 
 For the full API, see the generated documentation after the package is
 published.

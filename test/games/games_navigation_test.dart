@@ -84,7 +84,7 @@ void main() {
           child: ValueListenableBuilder<material.ThemeMode>(
             valueListenable: mode,
             builder: (_, themeMode, _) =>
-                QMasterApp(routerConfig: router, themeMode: themeMode),
+                QMasterApp.router(routerConfig: router, themeMode: themeMode),
           ),
         ),
       );

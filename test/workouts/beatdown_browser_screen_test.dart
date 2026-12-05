@@ -1,16 +1,15 @@
-import 'package:cupertino_ui/cupertino_ui.dart'
-    show GlobalCupertinoLocalizations;
 import 'package:flutter/foundation.dart';
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart' as modern;
-import 'package:q_master/l10n/l10n.dart';
 import 'package:q_master/model/workout.dart';
 import 'package:q_master/utils/shared_app_prefs.dart';
 import 'package:q_master/workouts/beatdown_browser_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import '../support/test_app.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -48,13 +47,7 @@ void main() {
               : 'Exercise $index',
         );
         await tester.pumpWidget(
-          MaterialApp(
-            localizationsDelegates: [
-              ...L10n.localizationsDelegates,
-              modern.GlobalMaterialLocalizations.delegate,
-              GlobalCupertinoLocalizations.delegate,
-            ],
-            supportedLocales: L10n.supportedLocales,
+          qMasterTestApp(
             builder: (context, child) => MediaQuery(
               data: MediaQuery.of(context)
                   .copyWith(textScaler: TextScaler.linear(scale)),

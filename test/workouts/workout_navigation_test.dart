@@ -1,8 +1,6 @@
+import 'package:adaptive_ux/adaptive_ux.dart';
 import 'package:cupertino_ui/cupertino_ui.dart'
-    show
-        CupertinoPageRoute,
-        CupertinoRouteTransitionMixin,
-        GlobalCupertinoLocalizations;
+    show CupertinoPageRoute, CupertinoRouteTransitionMixin;
 import 'package:flutter/foundation.dart';
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
@@ -22,6 +20,8 @@ import 'package:q_master/workouts/create_workout_sheet.dart';
 import 'package:q_master/workouts/workouts_tab.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../support/test_app.dart';
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -32,27 +32,19 @@ void main() {
 
   testWidgets('settings sheet uses the app theme', (tester) async {
     const primary = Color(0xff126734);
+    debugDefaultTargetPlatformOverride = TargetPlatform.android;
+    addTearDown(() => debugDefaultTargetPlatformOverride = null);
     await tester.pumpWidget(
       ProviderScope(
-        child: MaterialApp(
-          theme: ThemeData(
-            platform: TargetPlatform.android,
-            colorScheme: ColorScheme.fromSeed(seedColor: primary)
-                .copyWith(primary: primary),
-          ),
-          localizationsDelegates: [
-            ...L10n.localizationsDelegates,
-            modern.GlobalMaterialLocalizations.delegate,
-            GlobalCupertinoLocalizations.delegate,
-          ],
-          supportedLocales: L10n.supportedLocales,
-          builder: (_, child) => modern.Theme(
-            data: modern.ThemeData(
-              platform: TargetPlatform.android,
-              colorScheme: modern.ColorScheme.fromSeed(seedColor: primary)
-                  .copyWith(primary: primary),
+        child: qMasterTestApp(
+          builder: (_, child) => Builder(
+            builder: (context) => modern.Theme(
+              data: modern.Theme.of(context).copyWith(
+                colorScheme: modern.Theme.of(context).colorScheme
+                    .copyWith(primary: primary),
+              ),
+              child: child!,
             ),
-            child: child!,
           ),
           home: Builder(
             builder: (context) => Scaffold(
@@ -84,7 +76,8 @@ void main() {
       'editor is modal and opens beatdown on $platform tablet=$tablet',
       (tester) async {
         debugDefaultTargetPlatformOverride = platform;
-        try {
+        addTearDown(() => debugDefaultTargetPlatformOverride = null);
+        {
           if (tablet) {
             tester.view.devicePixelRatio = 1;
             tester.view.physicalSize = const Size(1200, 900);
@@ -139,8 +132,9 @@ void main() {
           );
           await tester.pumpWidget(
             ProviderScope(
-              child: MaterialApp.router(
-                theme: ThemeData(
+              child: AdaptiveApp.router(
+                routerConfig: router,
+                lightTheme: ThemeData(
                   platform: platform,
                   colorScheme: ColorScheme.fromSeed(
                     seedColor: const Color(0xff126734),
@@ -149,25 +143,20 @@ void main() {
                     backgroundColor: Colors.transparent,
                   ),
                 ),
-                localizationsDelegates: [
-                  ...L10n.localizationsDelegates,
-                  modern.GlobalMaterialLocalizations.delegate,
-                  GlobalCupertinoLocalizations.delegate,
-                ],
-                supportedLocales: L10n.supportedLocales,
-                routerConfig: router,
-                builder: (_, child) => modern.Theme(
-                  data: modern.ThemeData(
-                    platform: platform,
-                    colorScheme: modern.ColorScheme.fromSeed(
-                      seedColor: const Color(0xff126734),
-                    ).copyWith(primary: const Color(0xff126734)),
-                    appBarTheme: const modern.AppBarTheme(
-                      backgroundColor: Colors.transparent,
-                    ),
+                darkTheme: ThemeData.dark(),
+                materialLightTheme: modern.ThemeData(
+                  platform: platform,
+                  colorScheme: modern.ColorScheme.fromSeed(
+                    seedColor: const Color(0xff126734),
+                  ).copyWith(primary: const Color(0xff126734)),
+                  appBarTheme: const modern.AppBarTheme(
+                    backgroundColor: Colors.transparent,
                   ),
-                  child: child!,
                 ),
+                materialDarkTheme: modern.ThemeData.dark(),
+                themeMode: modern.ThemeMode.light,
+                localizationsDelegates: L10n.localizationsDelegates,
+                supportedLocales: L10n.supportedLocales,
               ),
             ),
           );
@@ -266,8 +255,6 @@ void main() {
           await tester.pumpAndSettle();
           expect(find.byType(CreateWorkoutSheet), findsNothing);
           expect(find.text('Workouts'), findsOneWidget);
-        } finally {
-          debugDefaultTargetPlatformOverride = null;
         }
       },
     );
@@ -311,7 +298,7 @@ void main() {
               (_, _) => [workout],
             ),
           ],
-          child: QMasterApp(
+          child: QMasterApp.router(
             routerConfig: router,
             themeMode: modern.ThemeMode.dark,
           ),

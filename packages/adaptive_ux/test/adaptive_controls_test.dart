@@ -111,7 +111,8 @@ void main() {
       expect(changed, 'Merkin');
       expect(buttonPresses, 1);
       brightness.value = Brightness.dark;
-      await tester.pump(const Duration(milliseconds: 300));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
       if (platform == TargetPlatform.iOS) {
         expect(
           tester.widget<glass.GlassSlider>(slider).activeColor,

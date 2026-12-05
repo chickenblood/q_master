@@ -1,7 +1,7 @@
 name: q_master
 description: "Unofficial app of f3nation.com."
 publish_to: 'none'
-version: 3.5.3+693
+version: 3.5.3+694
 
 environment:
   sdk: ^3.13.0
