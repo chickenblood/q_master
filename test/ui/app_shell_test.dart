@@ -1,12 +1,12 @@
-import 'package:adaptive_ux/adaptive_ux.dart';
+import 'package:adaptive_ux/adaptive_ux.dart' hide AdaptiveApp;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart' as material;
-import 'package:q_master/theme/adaptive_app.dart';
 import 'package:q_master/theme/material_theme.dart' as gloom;
+import 'package:q_master/theme/q_master_app.dart';
 import 'package:q_master/ui/app_shell.dart';
 
 void main() {
@@ -48,7 +48,7 @@ void main() {
       addTearDown(router.dispose);
       await tester.pumpWidget(
         ProviderScope(
-          child: AdaptiveApp(
+          child: QMasterApp(
             routerConfig: router,
             themeMode: material.ThemeMode.dark,
           ),

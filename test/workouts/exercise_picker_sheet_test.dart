@@ -7,7 +7,7 @@ import 'package:material_ui/material_ui.dart' as material;
 import 'package:q_master/model/exicon.dart';
 import 'package:q_master/model/workout.dart';
 import 'package:q_master/services/exicon_fetcher.dart';
-import 'package:q_master/theme/adaptive_app.dart';
+import 'package:q_master/theme/q_master_app.dart';
 import 'package:q_master/utils/shared_app_prefs.dart';
 import 'package:q_master/workouts/create_workout_sheet.dart';
 import 'package:q_master/workouts/exercise_picker_sheet.dart';
@@ -42,7 +42,7 @@ void main() {
     addTearDown(router.dispose);
     await tester.pumpWidget(
       ProviderScope(
-        child: AdaptiveApp(
+        child: QMasterApp(
           routerConfig: router,
           themeMode: material.ThemeMode.dark,
         ),
@@ -92,7 +92,7 @@ void main() {
               ],
             ),
           ],
-          child: AdaptiveApp(
+          child: QMasterApp(
             routerConfig: router,
             themeMode: material.ThemeMode.dark,
           ),

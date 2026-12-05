@@ -1,7 +1,7 @@
 import 'package:cupertino_ui/cupertino_ui.dart' as modern_cupertino;
-import 'package:flutter/foundation.dart';
 // ignore: deprecated_member_use
 import 'package:flutter/cupertino.dart' as legacy_cupertino;
+import 'package:flutter/foundation.dart';
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart' as legacy;
 import 'package:flutter/services.dart';
@@ -15,8 +15,8 @@ import 'package:q_master/model/workout.dart';
 import 'package:q_master/settings/settings_sheet.dart';
 import 'package:q_master/slack/slackblast_picker_sheet.dart';
 import 'package:q_master/slack/slackblast_search_field.dart';
-import 'package:q_master/theme/adaptive_app.dart';
 import 'package:q_master/theme/material_theme.dart' as modern_gloom;
+import 'package:q_master/theme/q_master_app.dart';
 import 'package:q_master/theme/theme.dart' as legacy_gloom;
 import 'package:q_master/theme/transition_theme.dart';
 import 'package:q_master/ui/adaptive_modal_sheet.dart';
@@ -205,7 +205,7 @@ void main() {
               child: ValueListenableBuilder<modern.ThemeMode>(
                 valueListenable: mode,
                 builder: (_, themeMode, _) =>
-                    AdaptiveApp(routerConfig: router, themeMode: themeMode),
+                    QMasterApp(routerConfig: router, themeMode: themeMode),
               ),
             ),
           );
@@ -386,7 +386,7 @@ void main() {
       ValueListenableBuilder<modern.ThemeMode>(
         valueListenable: mode,
         builder: (_, themeMode, _) =>
-            AdaptiveApp(routerConfig: router, themeMode: themeMode),
+            QMasterApp(routerConfig: router, themeMode: themeMode),
       ),
     );
     await tester.pumpAndSettle();

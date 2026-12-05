@@ -5,6 +5,14 @@ Cupertino and Liquid Glass on iOS.
 
 Unlike some other packages that use unstable native platform integration, this uses pure Flutter code to render Liquid Glass widgets.
 
+## Screenshots
+
+The same adaptive widgets on Android and iOS:
+
+| Android | iOS |
+| :---: | :---: |
+| ![Adaptive controls on Android](screenshots/android.png) | ![Adaptive controls on iOS](screenshots/ios.png) |
+
 ## Features
 
 - Navigation: adaptive scaffolds, app bars, tab bars, and button bars.
@@ -80,6 +88,25 @@ class ExampleApp extends flutter.StatelessWidget {
 Keep the Flutter and split-package themes in sync when changing brightness or
 colors, and ensure pushed routes inherit them. The widgets use the active
 `material_ui` theme to choose their platform-specific implementation.
+
+For router-based apps, `AdaptiveApp.router` handles this theme setup above the
+root navigator and selects a Material or Cupertino app for the platform:
+
+```dart
+AdaptiveApp.router(
+  routerConfig: router,
+  lightTheme: flutterLightTheme,
+  darkTheme: flutterDarkTheme,
+  materialLightTheme: splitLightTheme,
+  materialDarkTheme: splitDarkTheme,
+  themeMode: material.ThemeMode.system,
+)
+```
+
+Provide corresponding Flutter and split Material themes, plus any app-specific
+localization delegates and supported locales. Include Flutter localization
+delegates when legacy widgets need non-English locales. On iOS and macOS, the
+app also updates the system overlay style to match the active brightness.
 
 For the full API, see the generated documentation after the package is
 published.

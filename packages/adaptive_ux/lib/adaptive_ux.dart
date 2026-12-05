@@ -4,6 +4,7 @@ library;
 export 'src/adaptive_accessory_action_item.dart';
 export 'src/adaptive_activity_indicator.dart';
 export 'src/adaptive_alert_dialog.dart';
+export 'src/adaptive_app.dart';
 export 'src/adaptive_app_bar.dart';
 export 'src/adaptive_button_bar.dart';
 export 'src/adaptive_buttons.dart';

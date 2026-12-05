@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart' as material;
-import 'package:q_master/theme/adaptive_app.dart';
+import 'package:q_master/theme/q_master_app.dart';
 import 'package:q_master/ui/adaptive_draggable_sheet.dart';
 import 'package:stupid_simple_sheet/stupid_simple_sheet.dart';
 
@@ -59,7 +59,7 @@ void main() {
       addTearDown(router.dispose);
       await tester.pumpWidget(
         ProviderScope(
-          child: AdaptiveApp(
+          child: QMasterApp(
             routerConfig: router,
             themeMode: material.ThemeMode.dark,
             builder: (_, child) => Builder(

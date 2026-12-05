@@ -10,7 +10,7 @@ import 'package:material_ui/material_ui.dart' show ThemeMode;
 
 import 'app_router.dart';
 import 'firebase_options.dart';
-import 'theme/adaptive_app.dart';
+import 'theme/q_master_app.dart';
 import 'utils/easter_egg_shake_listener.dart';
 import 'utils/shared_app_prefs.dart';
 
@@ -69,7 +69,7 @@ final class _MainAppState extends State<_MainApp> {
   Widget build(BuildContext context) {
     return ListenableBuilder(
       listenable: SharedAppPrefs.instance.theme,
-      builder: (_, _) => AdaptiveApp(
+      builder: (_, _) => QMasterApp(
         routerConfig: _router,
         themeMode: ThemeMode.values[SharedAppPrefs.instance.theme.value],
         builder: (context, child) =>

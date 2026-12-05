@@ -5,7 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart' as glass;
 import 'package:material_ui/material_ui.dart' as material;
-import 'package:q_master/theme/adaptive_app.dart';
+import 'package:q_master/theme/q_master_app.dart';
 import 'package:q_master/theme/theme.dart' as gloom;
 import 'package:q_master/ui/option_picker.dart';
 
@@ -82,7 +82,7 @@ void main() {
           child: ValueListenableBuilder<material.ThemeMode>(
             valueListenable: mode,
             builder: (_, themeMode, _) =>
-                AdaptiveApp(routerConfig: router, themeMode: themeMode),
+                QMasterApp(routerConfig: router, themeMode: themeMode),
           ),
         ),
       );

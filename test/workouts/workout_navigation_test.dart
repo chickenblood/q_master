@@ -15,7 +15,7 @@ import 'package:q_master/l10n/l10n.dart';
 import 'package:q_master/model/workout.dart';
 import 'package:q_master/model/workout_list_controller.dart';
 import 'package:q_master/settings/settings_sheet.dart';
-import 'package:q_master/theme/adaptive_app.dart';
+import 'package:q_master/theme/q_master_app.dart';
 import 'package:q_master/utils/shared_app_prefs.dart';
 import 'package:q_master/workouts/beatdown_browser_screen.dart';
 import 'package:q_master/workouts/create_workout_sheet.dart';
@@ -311,7 +311,7 @@ void main() {
               (_, _) => [workout],
             ),
           ],
-          child: AdaptiveApp(
+          child: QMasterApp(
             routerConfig: router,
             themeMode: modern.ThemeMode.dark,
           ),

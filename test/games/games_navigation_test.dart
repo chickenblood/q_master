@@ -8,7 +8,7 @@ import 'package:material_ui/material_ui.dart' as material;
 import 'package:q_master/games/deck_of_pain_game_view.dart';
 import 'package:q_master/games/dod_game_view.dart';
 import 'package:q_master/games/games_tab.dart';
-import 'package:q_master/theme/adaptive_app.dart';
+import 'package:q_master/theme/q_master_app.dart';
 import 'package:q_master/theme/theme.dart' as gloom;
 import 'package:text_autosize/text_autosize.dart';
 
@@ -84,7 +84,7 @@ void main() {
           child: ValueListenableBuilder<material.ThemeMode>(
             valueListenable: mode,
             builder: (_, themeMode, _) =>
-                AdaptiveApp(routerConfig: router, themeMode: themeMode),
+                QMasterApp(routerConfig: router, themeMode: themeMode),
           ),
         ),
       );
