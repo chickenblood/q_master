@@ -1,5 +1,3 @@
-import 'dart:io' show Platform;
-
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:material_ui/material_ui.dart';
 
@@ -7,8 +5,8 @@ import 'adaptive_platform.dart';
 
 /// Platform-specific icons for common actions and app content.
 ///
-/// Methods that accept a [BuildContext] follow the platform selected by the
-/// active theme. Getters use the host platform instead.
+/// Methods follow the platform selected by the active theme, using Material
+/// on web.
 final class AdaptiveIcons {
   /// The add icon for the active platform.
   static IconData add(
@@ -74,68 +72,65 @@ final class AdaptiveIcons {
     BuildContext context,
   ) => isMaterialPlatform(context) ? Icons.refresh : CupertinoIcons.refresh;
 
-  /// The bold refresh icon for the active platform.
-  static IconData refreshBold(
-    /// The context used to determine the active platform.
-    BuildContext context,
-  ) =>
-      isMaterialPlatform(context) ? Icons.refresh : CupertinoIcons.refresh_bold;
-
   /// The share icon for the active platform.
   static IconData share(
     /// The context used to determine the active platform.
     BuildContext context,
   ) => isMaterialPlatform(context) ? Icons.share : CupertinoIcons.share;
 
-  /// The platform-specific icon for creating a new item.
-  static IconData get create =>
-      Platform.isIOS ? CupertinoIcons.create : Icons.note_add;
-
-  /// The platform-specific timer icon.
-  static IconData get timer =>
-      Platform.isIOS ? CupertinoIcons.stopwatch : Icons.timer;
-
-  /// The workout-history icon.
-  static IconData get history =>
-      /*Platform.isIOS ? CupertinoIcons.speedometer :*/ Icons.fitness_center;
-
-  /// The sports icon.
-  static IconData get sports =>
-      /*Platform.isIOS ? CupertinoIcons.sportscourt :*/ Icons.sports_soccer;
-
   /// The platform-specific close icon.
-  static IconData get close =>
-      Platform.isIOS ? CupertinoIcons.xmark : Icons.close;
+  static IconData close(
+    /// The context used to determine the active platform.
+    BuildContext context,
+  ) => isMaterialPlatform(context) ? Icons.close : CupertinoIcons.xmark;
 
   /// The platform-specific more-options icon.
-  static IconData get more =>
-      Platform.isIOS ? CupertinoIcons.ellipsis : Icons.more_vert;
-
-  /// The platform-specific location icon.
-  static IconData get location =>
-      Platform.isIOS ? CupertinoIcons.compass : Icons.location_on;
+  static IconData more(
+    /// The context used to determine the active platform.
+    BuildContext context,
+  ) => isMaterialPlatform(context) ? Icons.more_vert : CupertinoIcons.ellipsis;
 
   /// The platform-specific pause-in-a-circle icon.
-  static IconData get pauseCircle =>
-      Platform.isIOS ? CupertinoIcons.pause_circle : Icons.pause_circle_filled;
+  static IconData pauseCircle(
+    /// The context used to determine the active platform.
+    BuildContext context,
+  ) => isMaterialPlatform(context)
+      ? Icons.pause_circle_filled
+      : CupertinoIcons.pause_circle;
 
   /// The platform-specific paste icon.
-  static IconData get paste =>
-      Platform.isIOS ? CupertinoIcons.doc_on_clipboard : Icons.content_paste;
+  static IconData paste(
+    /// The context used to determine the active platform.
+    BuildContext context,
+  ) => isMaterialPlatform(context)
+      ? Icons.content_paste
+      : CupertinoIcons.doc_on_clipboard;
 
   /// The platform-specific microphone icon.
-  static IconData get microphone =>
-      Platform.isIOS ? CupertinoIcons.mic_fill : Icons.mic;
+  static IconData microphone(
+    /// The context used to determine the active platform.
+    BuildContext context,
+  ) => isMaterialPlatform(context) ? Icons.mic : CupertinoIcons.mic_fill;
 
   /// The platform-specific sparkle icon.
-  static IconData get sparkles =>
-      Platform.isIOS ? CupertinoIcons.sparkles : Icons.auto_awesome;
+  static IconData sparkles(
+    /// The context used to determine the active platform.
+    BuildContext context,
+  ) => isMaterialPlatform(context)
+      ? Icons.auto_awesome
+      : CupertinoIcons.sparkles;
 
   /// The platform-specific notes icon.
-  static IconData get notes =>
-      Platform.isIOS ? CupertinoIcons.doc_text : Icons.description_outlined;
+  static IconData notes(
+    /// The context used to determine the active platform.
+    BuildContext context,
+  ) => isMaterialPlatform(context)
+      ? Icons.description_outlined
+      : CupertinoIcons.doc_text;
 
   /// The platform-specific file icon.
-  static IconData get file =>
-      Platform.isIOS ? CupertinoIcons.doc : Icons.attach_file;
+  static IconData file(
+    /// The context used to determine the active platform.
+    BuildContext context,
+  ) => isMaterialPlatform(context) ? Icons.attach_file : CupertinoIcons.doc;
 }

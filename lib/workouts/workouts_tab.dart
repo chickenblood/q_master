@@ -18,6 +18,7 @@ import '../ui/adaptive_modal_sheet.dart';
 import '../ui/adaptive_route_page.dart';
 import '../ui/dismissible_row.dart';
 import '../ui/menu_icons.dart';
+import '../ui/q_master_icons.dart';
 import '../utils/datetime_utils.dart';
 import 'beatdown_browser_screen.dart';
 import 'create_workout_sheet.dart';
@@ -83,7 +84,7 @@ class WorkoutsTab extends ConsumerWidget {
           children: [
             Spacer(),
             Icon(
-              AdaptiveIcons.history,
+              QMasterIcons.history,
               size: 64,
               color: Theme.of(context).colorScheme.onSurfaceVariant,
             ),
@@ -434,7 +435,7 @@ final class _OverflowMenu extends StatelessWidget {
       builder: (menuContext) => AdaptiveMenu(
         glassTrigger: false,
         icon: Icon(
-          AdaptiveIcons.more,
+          AdaptiveIcons.more(context),
           color: Theme.of(context).colorScheme.onSurface,
         ),
         menuChildren: [

@@ -16,13 +16,13 @@ Future<WorkoutShareType?> showWorkoutSharePicker({
     options: [
       PickerOption(
         value: WorkoutShareType.plainText,
-        icon: AdaptiveIcons.notes,
+        icon: AdaptiveIcons.notes(context),
         title: l10n.sharePickerPlainText,
         subtitle: l10n.sharePickerPlainTextSubtitle,
       ),
       PickerOption(
         value: WorkoutShareType.beatdownFile,
-        icon: AdaptiveIcons.file,
+        icon: AdaptiveIcons.file(context),
         title: l10n.sharePickerFile,
         subtitle: l10n.sharePickerFileSubtitle,
       ),

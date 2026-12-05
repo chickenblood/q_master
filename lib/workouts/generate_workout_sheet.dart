@@ -105,7 +105,7 @@ final class _GenerateWorkoutSheetState extends State<GenerateWorkoutSheet> {
       appBar: AdaptiveAppBar(
         leading: [
           AdaptiveAppBarItem(
-            icon: Icon(AdaptiveIcons.close),
+            icon: Icon(AdaptiveIcons.close(context)),
             onPressed: () => Navigator.of(context).pop(),
           ),
         ],
@@ -161,7 +161,7 @@ final class _GenerateWorkoutSheetState extends State<GenerateWorkoutSheet> {
                             child: IconButton(
                               onPressed: _handleCaptureVoiceInput,
                               icon: Icon(
-                                AdaptiveIcons.microphone,
+                                AdaptiveIcons.microphone(context),
                                 size: 36,
                                 color: Theme.of(context).colorScheme.onPrimary,
                               ),
@@ -198,7 +198,7 @@ final class _GenerateWorkoutSheetState extends State<GenerateWorkoutSheet> {
                                     onPressed: hasPrompt
                                         ? _handleGenerateWorkout
                                         : null,
-                                    icon: AdaptiveIcons.sparkles,
+                                    icon: AdaptiveIcons.sparkles(context),
                                   ),
                                 ),
                               );

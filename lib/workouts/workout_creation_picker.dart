@@ -4,6 +4,7 @@ import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 
 import '../l10n/l10n.dart';
 import '../ui/option_picker.dart';
+import '../ui/q_master_icons.dart';
 
 enum WorkoutCreationType { manual, generate }
 
@@ -19,13 +20,13 @@ Future<WorkoutCreationType?> showWorkoutCreationPicker({
     options: [
       PickerOption(
         value: WorkoutCreationType.manual,
-        icon: AdaptiveIcons.create,
+        icon: QMasterIcons.create(context),
         title: l10n.workoutCreationPickerManual,
         subtitle: l10n.workoutCreationPickerManualSubtitle,
       ),
       PickerOption(
         value: WorkoutCreationType.generate,
-        icon: AdaptiveIcons.sparkles,
+        icon: AdaptiveIcons.sparkles(context),
         title: l10n.workoutCreationPickerGenerate,
         subtitle: l10n.workoutCreationPickerGenerateSubtitle,
       ),

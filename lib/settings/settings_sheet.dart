@@ -166,7 +166,7 @@ class _SettingsSheet extends ConsumerWidget {
         leading: [
           AdaptiveAppBarItem(
             id: 'left-item',
-            icon: Icon(AdaptiveIcons.close),
+            icon: Icon(AdaptiveIcons.close(context)),
             onPressed: () => Navigator.pop(context),
           ),
         ],

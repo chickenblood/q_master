@@ -19,6 +19,8 @@ final class AdaptiveSwitch extends StatelessWidget {
     required this.value,
 
     /// The active track tint on Material and active tint on iOS.
+    ///
+    /// On iOS this defaults to the theme's primary color.
     this.activeColor,
 
     /// The inactive track tint on Material and inactive tint on iOS.
@@ -39,7 +41,7 @@ final class AdaptiveSwitch extends StatelessWidget {
     cupertino: (_) => GlassSwitch(
       value: value,
       onChanged: onChanged,
-      activeColor: activeColor,
+      activeColor: activeColor ?? Theme.of(context).colorScheme.primary,
       inactiveColor: inactiveColor,
       focusNode: focusNode,
       autofocus: autofocus ?? false,

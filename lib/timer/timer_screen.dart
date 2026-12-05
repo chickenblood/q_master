@@ -6,6 +6,7 @@ import 'package:text_autosize/text_autosize.dart';
 import '../l10n/l10n.dart';
 import '../theme/theme.dart';
 import '../ui/media_query.dart';
+import '../ui/q_master_icons.dart';
 import '../utils/datetime_utils.dart';
 import 'workout_timer_controller.dart';
 
@@ -28,7 +29,7 @@ final class TimerScreen extends ConsumerWidget {
       backgroundColor: Theme.of(context).colorScheme.primary,
       onPressed: (_) => _resetTimer(ref),
       icon: Icon(
-        AdaptiveIcons.refreshBold(context),
+        QMasterIcons.refreshBold(context),
         color: Theme.of(context).colorScheme.onPrimary, // White from theme
       ),
     );
@@ -367,7 +368,7 @@ final class _StatusTile extends StatelessWidget {
                 AdaptiveIconButton(
                   icon: Icon(
                     timerNotifier.executionState == .playing
-                        ? AdaptiveIcons.pauseCircle
+                        ? AdaptiveIcons.pauseCircle(context)
                         : AdaptiveIcons.playCircle(context),
                     size: isPortrait ? 80 : 52,
                     color: TimerColors.controlFg(context),

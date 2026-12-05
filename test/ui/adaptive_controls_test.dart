@@ -13,8 +13,64 @@ import 'package:q_master/theme/transition_theme.dart';
 
 import 'package:q_master/ui/dismissible_row.dart';
 import 'package:q_master/ui/expandable_fab.dart' as fab;
+import 'package:q_master/ui/q_master_icons.dart';
 
 void main() {
+  testWidgets('Q Master icons follow the theme platform', (tester) async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.android;
+    addTearDown(() => debugDefaultTargetPlatformOverride = null);
+
+    late IconData create;
+    late IconData timer;
+    late IconData refreshBold;
+    late IconData location;
+    for (final platform in [
+      TargetPlatform.android,
+      TargetPlatform.iOS,
+      TargetPlatform.macOS,
+      TargetPlatform.android,
+    ]) {
+      await tester.pumpWidget(
+        legacy.MaterialApp(
+          builder: (_, child) => material.Theme(
+            data: material.ThemeData(platform: platform),
+            child: child!,
+          ),
+          home: Builder(
+            builder: (context) {
+              create = QMasterIcons.create(context);
+              timer = QMasterIcons.timer(context);
+              refreshBold = QMasterIcons.refreshBold(context);
+              location = QMasterIcons.location(context);
+              return const SizedBox();
+            },
+          ),
+        ),
+      );
+      final isMaterial = kIsWeb || platform == TargetPlatform.android;
+      expect(
+        create,
+        isMaterial ? material.Icons.note_add : cupertino.CupertinoIcons.create,
+      );
+      expect(
+        timer,
+        isMaterial ? material.Icons.timer : cupertino.CupertinoIcons.stopwatch,
+      );
+      expect(
+        refreshBold,
+        isMaterial
+            ? material.Icons.refresh
+            : cupertino.CupertinoIcons.refresh_bold,
+      );
+      expect(
+        location,
+        isMaterial
+            ? material.Icons.location_on
+            : cupertino.CupertinoIcons.compass,
+      );
+    }
+  });
+
   testWidgets('expandable FAB opens and invokes an action', (tester) async {
     var presses = 0;
     await tester.pumpWidget(

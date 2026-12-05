@@ -731,7 +731,7 @@ final class _CreateWorkoutSheetState extends ConsumerState<CreateWorkoutSheet> {
           leading: [
             AdaptiveAppBarItem(
               id: 'left-item',
-              icon: Icon(AdaptiveIcons.close),
+              icon: Icon(AdaptiveIcons.close(context)),
               onPressed: _handleClose,
             ),
           ],

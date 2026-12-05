@@ -364,7 +364,7 @@ final class _CaptureVoiceInputDialogState
         ),
         leading: [
           AdaptiveAppBarItem(
-            icon: Icon(AdaptiveIcons.close),
+            icon: Icon(AdaptiveIcons.close(context)),
             onPressed: _cancelAndClose,
           ),
         ],

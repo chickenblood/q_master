@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../l10n/l10n.dart';
 import '../workouts/workouts_tab.dart';
 import 'media_query.dart';
+import 'q_master_icons.dart';
 
 enum _AppTab { workouts, games, timer, location }
 
@@ -72,19 +73,19 @@ class AppShell extends ConsumerWidget {
         onTabSelected: (index) => navigationShell.goBranch(index),
         items: [
           AdaptiveTabItem(
-            icon: Icon(AdaptiveIcons.history),
+            icon: Icon(QMasterIcons.history),
             label: L10n.of(context)!.workoutsTabShortTitle,
           ),
           AdaptiveTabItem(
-            icon: Icon(AdaptiveIcons.sports),
+            icon: Icon(QMasterIcons.sports),
             label: L10n.of(context)!.gamesTabTitle,
           ),
           AdaptiveTabItem(
-            icon: Icon(AdaptiveIcons.timer),
+            icon: Icon(QMasterIcons.timer(context)),
             label: L10n.of(context)!.timerPageTitle,
           ),
           AdaptiveTabItem(
-            icon: Icon(AdaptiveIcons.location),
+            icon: Icon(QMasterIcons.location(context)),
             label: L10n.of(context)!.nearMeTabTitle,
           ),
         ],

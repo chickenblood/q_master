@@ -376,7 +376,7 @@ class _SlackblastPickerSheetState
         appBar: AdaptiveAppBar(
           leading: [
             AdaptiveAppBarItem(
-              icon: Icon(AdaptiveIcons.close),
+              icon: Icon(AdaptiveIcons.close(context)),
               onPressed: () => Navigator.pop(context),
             ),
           ],

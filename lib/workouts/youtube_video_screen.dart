@@ -43,7 +43,7 @@ class _YoutubeVideoScreenState extends State<YoutubeVideoScreen> {
           backgroundColor: Colors.transparent,
           leading: [
             AdaptiveAppBarItem(
-              icon: Icon(AdaptiveIcons.close, color: Colors.white),
+              icon: Icon(AdaptiveIcons.close(context), color: Colors.white),
               onPressed: () => Navigator.of(context).pop(),
             ),
           ],

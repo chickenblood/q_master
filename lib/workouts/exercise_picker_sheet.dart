@@ -446,7 +446,9 @@ class _ExercisePickerSheetState extends ConsumerState<_ExercisePickerSheet> {
                           color: isSelected
                               ? colorScheme.primary
                               : colorScheme.onSurface,
-                          hasVideo ? Icons.ondemand_video : AdaptiveIcons.notes,
+                          hasVideo
+                              ? Icons.ondemand_video
+                              : AdaptiveIcons.notes(context),
                           size: 26,
                         ),
                       ),
@@ -546,7 +548,7 @@ class _ExercisePickerSheetState extends ConsumerState<_ExercisePickerSheet> {
                           if (catalog.isEmpty) {
                             return _stateSliver(
                               context,
-                              icon: AdaptiveIcons.notes,
+                              icon: AdaptiveIcons.notes(context),
                               message: L10n.of(context)!
                                   .exercisePickerEmptyCatalogLabel,
                             );

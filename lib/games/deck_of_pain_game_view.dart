@@ -29,7 +29,7 @@ final class DeckOfPainGameView extends StatelessWidget {
           backgroundColor: Colors.transparent,
           leading: [
             AdaptiveAppBarItem(
-              icon: Icon(AdaptiveIcons.close, color: Colors.white),
+              icon: Icon(AdaptiveIcons.close(context), color: Colors.white),
               onPressed: () => Navigator.pop(context),
             ),
           ],
