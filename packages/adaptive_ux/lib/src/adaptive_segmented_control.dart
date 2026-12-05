@@ -44,15 +44,21 @@ final class AdaptiveSegmentedControl extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => AdaptivePlatformWidget(
-    cupertino: (innerContext) => GlassSegmentedControl(
-      segments: segments
-          .map((e) => GlassSegment(label: e.label, icon: e.icon))
-          .toList(),
-      selectedIndex: selectedIndex,
-      onSegmentSelected: onSegmentSelected,
-      indicatorColor: Theme.of(innerContext).colorScheme.primary,
-      direction: direction ?? Axis.horizontal,
-    ),
+    cupertino: (innerContext) {
+      final colors = Theme.of(innerContext).colorScheme;
+      return GlassSegmentedControl(
+        segments: segments
+            .map((e) => GlassSegment(label: e.label, icon: e.icon))
+            .toList(),
+        selectedIndex: selectedIndex,
+        onSegmentSelected: onSegmentSelected,
+        indicatorColor: colors.primary,
+        selectedTextStyle: TextStyle(color: colors.onPrimary),
+        selectedIconColor: colors.onPrimary,
+        activeSelectedColor: colors.onPrimary,
+        direction: direction ?? Axis.horizontal,
+      );
+    },
     material: (_) => SegmentedButton<int>(
       showSelectedIcon: false,
       segments: segments
