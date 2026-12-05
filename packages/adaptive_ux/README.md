@@ -3,6 +3,8 @@
 Adaptive UX provides Flutter controls that use Material on Android and
 Cupertino and Liquid Glass on iOS.
 
+A modern version of the discontinued [flutter_platform_widgets](https://pub.dev/documentation/flutter_platform_widgets/latest/)
+
 Unlike some other packages that use unstable native platform integration, this uses pure Flutter code to render Liquid Glass widgets.
 
 ## Screenshots
@@ -42,8 +44,9 @@ flutter pub add adaptive_ux
 
 ## Usage
 
-The following example supplies the split Material theme and localizations used
-by the adaptive controls. It also supplies a Flutter Material theme for Liquid
+The following example supplies the split Material theme (the `ThemeData` from
+the standalone `material_ui` package, as opposed to Flutter's built-in Material
+theme) and localizations used by the adaptive controls. It also supplies a Flutter Material theme for Liquid
 Glass widgets. Add `material_ui` and `cupertino_ui` as direct dependencies if
 you import them in your app.
 
@@ -110,6 +113,27 @@ app also updates the system overlay style to match the active brightness.
 
 For the full API, see the generated documentation after the package is
 published.
+
+## Why two themes?
+
+Flutter is moving Material and Cupertino out of the framework into the
+standalone `material_ui` and `cupertino_ui` packages. Adaptive UX is built on
+those packages, but `liquid_glass_widgets` still imports the Cupertino
+library bundled with Flutter (`package:flutter/cupertino.dart`) rather than
+`cupertino_ui`. The two sets of widgets read themes from different libraries,
+so an app needs both:
+
+- **Flutter theme:** `ThemeData` from `package:flutter/material.dart`, which
+  drives Flutter's own app, text, and Cupertino theming that Liquid Glass and
+  other legacy widgets read.
+- **Split theme:** `ThemeData` from `package:material_ui`, read by the adaptive
+  controls.
+
+Defining only one leaves part of the interface unthemed or inconsistent.
+
+This is a transitional requirement. Once `liquid_glass_widgets` depends fully on
+`cupertino_ui`, the Flutter theme will no longer be needed and a single
+`material_ui` theme will suffice.
 
 ## Used by
 

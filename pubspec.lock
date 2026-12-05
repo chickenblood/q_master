@@ -31,7 +31,7 @@ packages:
       path: "packages/adaptive_ux"
       relative: true
     source: path
-    version: "0.1.2"
+    version: "0.1.3"
   analyzer:
     dependency: transitive
     description:

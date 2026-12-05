@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Raised dependency constraints to `cupertino_ui` ^1.1.7,
+  `liquid_glass_widgets` ^1.25.2, and `material_ui` ^1.12.0.
 - Breaking: platform-dependent `AdaptiveIcons` getters now take a
   `BuildContext` as methods and follow the active theme (Material on web).
 - Breaking: removed the app-specific `create`, `timer`, `history`, `sports`,
