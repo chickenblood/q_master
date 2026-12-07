@@ -3,6 +3,8 @@ import 'package:material_ui/material_ui.dart';
 
 import 'adaptive_platform_widget.dart';
 
+const _kNavBarHeight = 54.0;
+
 /// A class representing an item in the adaptive app bar.
 ///
 /// Each item has an optional [label], a required [icon], an optional [id],
@@ -121,7 +123,7 @@ final class AdaptiveAppBar extends StatelessWidget
         centerTitle: centerTitle ?? true,
         backgroundColor:
             backgroundColor ?? Theme.of(context).appBarTheme.backgroundColor!,
-        toolbarHeight: toolbarHeight ?? 44.0,
+        toolbarHeight: toolbarHeight ?? _kNavBarHeight,
         bottom: bottom,
       );
     },
