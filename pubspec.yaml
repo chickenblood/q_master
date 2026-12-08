@@ -1,7 +1,7 @@
 name: q_master
 description: "Unofficial app of f3nation.com."
 publish_to: 'none'
-version: 3.5.3+699
+version: 3.5.3+700
 
 environment:
   sdk: ^3.13.0
@@ -53,6 +53,7 @@ dependencies: # keep sorted alphabetically
   cupertino_ui: any
 dev_dependencies: # keep sorted alphabetically
   build_runner: ^2.10.4
+  firebase_core_platform_interface: ^8.1.1
   flutter_launcher_icons: ^0.14.4
   flutter_lints: ^6.0.0
   flutter_test:

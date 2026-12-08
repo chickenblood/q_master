@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:developer' as developer;
 
 import 'package:cloud_functions/cloud_functions.dart';
+import 'package:intl/intl.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../model/f3_nation.dart';
@@ -86,8 +87,8 @@ final class F3NationClient extends _$F3NationClient {
   /// earliest first. The default window is the previous seven days through
   /// today.
   ///
-  /// The API's `startDate` query filter does not reliably restrict results
-  /// to an exact date, so a page of instances is fetched and filtered here.
+  /// A page of instances is fetched and also filtered locally to the
+  /// requested date range.
   Future<List<F3EventInstanceSummary>> listAvailableDates({
     required int aoOrgId,
     DateTime? from,
@@ -101,8 +102,8 @@ final class F3NationClient extends _$F3NationClient {
       queryParameters: {
         'aoOrgId': aoOrgId,
         'pageSize': 20,
-        'startDate': start,
-        'endDate': end,
+        'startDate': _formatDate(start),
+        'startDateTo': _formatDate(end),
       },
     );
     final instances =
@@ -224,6 +225,10 @@ Uri _buildUri(String path, Map<String, Object?> queryParameters) {
 }
 
 DateTime _dateOnly(DateTime date) => DateTime(date.year, date.month, date.day);
+
+/// Formats the calendar date for the API without converting time zones.
+String _formatDate(DateTime date) =>
+    DateFormat('yyyy-MM-dd', 'en_US').format(date);
 
 List<Map<String, Object?>> _readList(Map<String, Object?> json, String key) {
   final value = json[key];
