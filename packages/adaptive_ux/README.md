@@ -94,9 +94,6 @@ both themes. On iOS and macOS, the app also updates the system overlay style to
 match the active brightness. The adaptive widgets use the active `material_ui`
 theme to choose their platform-specific implementation.
 
-For the full API, see the generated documentation after the package is
-published.
-
 ## Why two themes?
 
 Flutter is moving Material and Cupertino out of the framework into the
