@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'adaptive_platform_widget.dart';
 
-const _kNavBarHeight = 54.0;
+const kAppBarHeight = 54.0;
 
 /// A class representing an item in the adaptive app bar.
 ///
@@ -122,7 +122,7 @@ final class AdaptiveAppBar extends StatelessWidget
         actions: actionsItems,
         centerTitle: centerTitle ?? true,
         backgroundColor: backgroundColor ?? Colors.transparent,
-        toolbarHeight: toolbarHeight ?? _kNavBarHeight,
+        toolbarHeight: toolbarHeight ?? kAppBarHeight,
         bottom: bottom,
       );
     },

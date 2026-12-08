@@ -94,6 +94,65 @@ both themes. On iOS and macOS, the app also updates the system overlay style to
 match the active brightness. The adaptive widgets use the active `material_ui`
 theme to choose their platform-specific implementation.
 
+### Padding scaffold content
+
+`adaptivePadding` provides space for the standard app and bottom bars on iOS;
+it is zero on other platforms. Use `SafeArea` separately for system insets and
+the Material scaffold's body insets. The examples below accept an existing
+`bottomBar`, such as an `AdaptiveTabBar`.
+
+For a non-scrollable body, apply the padding around the content:
+
+```dart
+Widget fixedScreen(Widget bottomBar) => AdaptiveScaffold(
+  appBar: const AdaptiveAppBar(title: Text('Workout')),
+  bottomBar: bottomBar,
+  body: SafeArea(
+    child: Padding(
+      padding: adaptivePadding + const EdgeInsets.all(16),
+      child: const Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text('Warm-up'),
+          Text('The Thang'),
+        ],
+      ),
+    ),
+  ),
+);
+```
+
+For scrollable content, put the top and bottom spacing inside the scrollable
+as headers and footers. This lets the content scroll behind the iOS bars
+instead of shrinking the scrollable viewport:
+
+```dart
+Widget scrollableScreen(Widget bottomBar) => AdaptiveScaffold(
+  appBar: const AdaptiveAppBar(title: Text('Workout')),
+  bottomBar: bottomBar,
+  body: SafeArea(
+    child: CustomScrollView(
+      slivers: [
+        SliverToBoxAdapter(child: SizedBox(height: adaptivePadding.top)),
+        SliverList(
+          delegate: SliverChildBuilderDelegate(
+            (context, index) => Padding(
+              padding: const EdgeInsets.all(16),
+              child: Text('Exercise ${index + 1}'),
+            ),
+            childCount: 20,
+          ),
+        ),
+        SliverToBoxAdapter(child: SizedBox(height: adaptivePadding.bottom)),
+      ],
+    ),
+  ),
+);
+```
+
+These are fixed allowances, not measurements of custom bars. Adjust the
+spacing if your app uses different bar sizes or does not show both bars.
+
 ## Why two themes?
 
 Flutter is moving Material and Cupertino out of the framework into the

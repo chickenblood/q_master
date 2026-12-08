@@ -12,7 +12,7 @@ import 'adaptive_platform_widget.dart';
 /// This may be used as padding for simple widget bodies, but should be used
 /// as headers and footers for scrollable content.
 final adaptivePadding = defaultTargetPlatform == .iOS
-    ? EdgeInsets.only(top: kToolbarHeight, bottom: kTextTabBarHeight)
+    ? EdgeInsets.only(top: kAppBarHeight, bottom: kTextTabBarHeight)
     : EdgeInsets.zero;
 
 /// A class representing an adaptive scaffold that works on both Material and
