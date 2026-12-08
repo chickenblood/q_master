@@ -121,8 +121,7 @@ final class AdaptiveAppBar extends StatelessWidget
         leading: leadingItems,
         actions: actionsItems,
         centerTitle: centerTitle ?? true,
-        backgroundColor:
-            backgroundColor ?? Theme.of(context).appBarTheme.backgroundColor!,
+        backgroundColor: backgroundColor ?? Colors.transparent,
         toolbarHeight: toolbarHeight ?? _kNavBarHeight,
         bottom: bottom,
       );
